@@ -36,7 +36,8 @@ def normalize(
         Lab values.
     age : float or array-like
         Ages, 20-89 for "Clalit" and 35-80 for "UKBB"; one age for all values or one per value.
-        Ages are floored.
+        Ages are floored. The UKBB data has no ages below 40, and only BMI and blood pressure have ages 75-80;
+        other ages return NaN.
     sex : str or array-like
         "male" or "female"; one for all values or one per value.
     lab : str

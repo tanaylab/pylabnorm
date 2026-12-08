@@ -2,7 +2,7 @@
 
 `labnorm` normalizes standard laboratory measurements (e.g. hemoglobin, cholesterol levels) according to age and sex. The normalizations are based on the algorithms described in ["Personalized lab test models to quantify disease potentials in healthy individuals"](https://doi.org/10.1038/s41591-021-01468-6) (Mendelson Cohen et al., Nature Medicine 2021).
 
-It is a Python port of the R package [labNorm](https://github.com/tanaylab/labNorm) and gives the same results. Values can be normalized against reference distributions from Clalit HMO or the UK Biobank. For more information go to <https://tanaylab.weizmann.ac.il/labs/>.
+It is a Python port of the R package [labNorm](https://github.com/tanaylab/labNorm) and gives the same results as labNorm 1.0.4. Values can be normalized against reference distributions from Clalit HMO or the UK Biobank. For more information go to <https://tanaylab.weizmann.ac.il/labs/>.
 
 ## Installation
 
@@ -78,10 +78,10 @@ labnorm.normalize(
 )
 ```
 
-Use the UK Biobank reference (ages 35-80):
+Use the UK Biobank reference (ages 35-80). The UKBB data has no ages below 40, and only BMI and blood pressure have ages 75-80; other ages return NaN:
 
 ```python
-ukbb = hemoglobin_data[hemoglobin_data["age"].between(35, 80)]
+ukbb = hemoglobin_data[hemoglobin_data["age"].between(40, 74)]
 labnorm.normalize(ukbb["value"], ukbb["age"], ukbb["sex"], "Hemoglobin", reference="UKBB")
 ```
 
@@ -139,4 +139,4 @@ The available labs are in `labnorm.LAB_DETAILS`. Every function also accepts `re
 | `LAB_DETAILS` | `labnorm.LAB_DETAILS` (a pandas DataFrame) |
 | `hemoglobin_data`, `creatinine_data` | `labnorm.load_hemoglobin_data()`, `labnorm.load_creatinine_data()` |
 
-Vector functions return numpy arrays, with NaN where R returns `NA`. Errors raise `ValueError`; problems that R reports with a warning (e.g. ages outside the reference's range) are `UserWarning`s.
+Vector functions return numpy arrays, with NaN where R returns `NA`. Errors raise `ValueError`; problems that R reports with a warning (e.g. ages outside the reference's range) are `UserWarning`s, except an invalid `reference`, which raises `ValueError` where R warns and returns `NA`.
