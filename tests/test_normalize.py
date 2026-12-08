@@ -39,6 +39,13 @@ def test_missing_values():
         assert np.isnan(demo(args["values"], args["age"], args["sex"], na_rm=True)[0])
 
 
+def test_nan_in_list_of_strings_is_missing():
+    out = demo([14.0, 13.0], [50, 60], ["male", np.nan], na_rm=True)
+    assert out[0] == pytest.approx(demo([14.0], 50, "male")[0]) and np.isnan(out[1])
+    with pytest.raises(ValueError, match="Missing values in sex"):
+        demo([14.0, 13.0], [50, 60], ["male", np.nan])
+
+
 def test_errors():
     with pytest.raises(ValueError, match="Male"):
         demo([14.0], 50, "Male")

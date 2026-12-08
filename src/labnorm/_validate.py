@@ -17,7 +17,8 @@ def _as_array(x, n: int | None = None) -> np.ndarray:
         x = x.to_numpy()
     arr = np.asarray(x)
     if arr.dtype.kind not in "biuf":
-        arr = arr.astype(object)
+        # convert again from the input: a string array would turn NaN in ["male", np.nan] into "nan"
+        arr = np.asarray(x, dtype=object)
     return arr.reshape(-1)
 
 

@@ -24,6 +24,7 @@ def test_default_units_unchanged_and_errors():
 def test_labs_without_default_units():
     assert convert_units([1, 2, 3], None, "MPXI") == pytest.approx([1, 2, 3])
     assert convert_units([1, 2, 3], ["ratio units", None, ""], "Total:HDL") == pytest.approx([1, 2, 3])
+    assert convert_units([1, 2], ["ratio units", float("nan")], "Total:HDL") == pytest.approx([1, 2])
     with pytest.raises(ValueError):
         convert_units([1.0], "mg/dL", "Total:HDL")
     with pytest.raises(ValueError):

@@ -15,6 +15,8 @@ def test_missing_rows_are_nan():
         [0.5, 0.5, 0.5], [50, None, 50], ["male", "male", None], "Hemoglobin", reference="Clalit-demo"
     )
     assert not np.isnan(v[0]) and np.isnan(v[1:]).all()
+    v = labnorm.patients_quantile_value([0.5, 0.5], [50, 60], ["male", np.nan], "Hemoglobin", reference="Clalit-demo")
+    assert not np.isnan(v[0]) and np.isnan(v[1])
 
 
 def test_edge_quantiles():
