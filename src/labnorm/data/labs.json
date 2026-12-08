@@ -1,0 +1,3247 @@
+[
+ {
+  "short_name": "WBC",
+  "long_name": "White Blood Cells (WBC)",
+  "units": [
+   "x10E3/uL",
+   "x10E6/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E3/uL",
+  "low_male": 4.4,
+  "high_male": 11,
+  "low_female": 4.4,
+  "high_female": 11,
+  "clalit_code": "lab.101",
+  "ukbb_code": "30000",
+  "ukbb_units": "x10E3/uL",
+  "file": "WBC",
+  "conversions": {
+   "x10E3/uL": [
+    1,
+    0
+   ],
+   "x10E6/uL": [
+    1000,
+    0
+   ],
+   "x10E9/L": [
+    1,
+    0
+   ],
+   "x10E12/L": [
+    1000,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "RBC",
+  "long_name": "Red Blood Cells (RBC)",
+  "units": [
+   "x10E6/uL",
+   "x10E3/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E6/uL",
+  "low_male": 4.5,
+  "high_male": 5.9,
+  "low_female": 4.1,
+  "high_female": 5.1,
+  "clalit_code": "lab.102",
+  "ukbb_code": "30010",
+  "ukbb_units": "x10E6/uL",
+  "file": "RBC",
+  "conversions": {
+   "x10E6/uL": [
+    1,
+    0
+   ],
+   "x10E3/uL": [
+    0.001,
+    0
+   ],
+   "x10E9/L": [
+    0.001,
+    0
+   ],
+   "x10E12/L": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Hemoglobin",
+  "long_name": "Hemoglobin",
+  "units": [
+   "mmol/L",
+   "g/dL",
+   "g/L",
+   "mg/mL"
+  ],
+  "default_units": "g/dL",
+  "low_male": 14,
+  "high_male": 18,
+  "low_female": 12,
+  "high_female": 16,
+  "clalit_code": "lab.103",
+  "ukbb_code": "30020",
+  "ukbb_units": "g/dL",
+  "file": "HGB",
+  "conversions": {
+   "mmol/L": [
+    1.61,
+    0
+   ],
+   "g/dL": [
+    1,
+    0
+   ],
+   "g/L": [
+    0.1,
+    0
+   ],
+   "mg/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Hematocrit",
+  "long_name": "Hematocrit",
+  "units": [
+   "",
+   "ratio units",
+   "L/L",
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": 42,
+  "high_male": 50,
+  "low_female": 37,
+  "high_female": 47,
+  "clalit_code": "lab.104",
+  "ukbb_code": "30030",
+  "ukbb_units": "%",
+  "file": "HCT",
+  "conversions": {
+   "": [
+    1,
+    0
+   ],
+   "ratio units": [
+    100,
+    0
+   ],
+   "L/L": [
+    100,
+    0
+   ],
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Platelets",
+  "long_name": "Platelets",
+  "units": [
+   "x10E3/uL",
+   "x10E6/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E3/uL",
+  "low_male": 150,
+  "high_male": 450,
+  "low_female": 150,
+  "high_female": 450,
+  "clalit_code": "lab.105",
+  "ukbb_code": "30080",
+  "ukbb_units": "x10E3/uL",
+  "file": "PLT",
+  "conversions": {
+   "x10E3/uL": [
+    1,
+    0
+   ],
+   "x10E6/uL": [
+    1000,
+    0
+   ],
+   "x10E9/L": [
+    1,
+    0
+   ],
+   "x10E12/L": [
+    1000,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "MCV",
+  "long_name": "Mean Corpuscular Volume (MCV)",
+  "units": [
+   "fL"
+  ],
+  "default_units": "fL",
+  "low_male": 80,
+  "high_male": 96,
+  "low_female": 80,
+  "high_female": 96,
+  "clalit_code": "lab.106",
+  "ukbb_code": "30040",
+  "ukbb_units": "fL",
+  "file": "MCV",
+  "conversions": {
+   "fL": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "MCH",
+  "long_name": "Mean Corpuscular Hemoglobin (MCH)",
+  "units": [
+   "fmol",
+   "pg"
+  ],
+  "default_units": "pg",
+  "low_male": 28,
+  "high_male": 33,
+  "low_female": 28,
+  "high_female": 33,
+  "clalit_code": "lab.107",
+  "ukbb_code": "30050",
+  "ukbb_units": "pg",
+  "file": "MCH",
+  "conversions": {
+   "fmol": [
+    16.114,
+    0
+   ],
+   "pg": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "MCHC",
+  "long_name": "Mean Corpuscular Hemoglobin Concentration (MCHC)",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "g/dL",
+   "g/L",
+   "mg/mL"
+  ],
+  "default_units": "g/dL",
+  "low_male": 33,
+  "high_male": 36,
+  "low_female": 33,
+  "high_female": 36,
+  "clalit_code": "lab.108",
+  "ukbb_code": "30060",
+  "ukbb_units": "g/dL",
+  "file": "MCHC",
+  "conversions": {
+   "mmol/L": [
+    1.6114,
+    0
+   ],
+   "umol/L": [
+    0.0016114,
+    0
+   ],
+   "g/dL": [
+    1,
+    0
+   ],
+   "g/L": [
+    0.1,
+    0
+   ],
+   "mg/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "RDW",
+  "long_name": "Red cell Distribution Width (RDW)",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": 12,
+  "high_male": 15,
+  "low_female": 12,
+  "high_female": 15,
+  "clalit_code": "lab.109",
+  "ukbb_code": "30070",
+  "ukbb_units": "%",
+  "file": "RDW",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "MPV",
+  "long_name": "Mean Platelet Volume (MPV)",
+  "units": [
+   "fL"
+  ],
+  "default_units": "fL",
+  "low_male": 9,
+  "high_male": 10,
+  "low_female": 9,
+  "high_female": 10,
+  "clalit_code": "lab.110",
+  "ukbb_code": "30100",
+  "ukbb_units": "fL",
+  "file": "MPV",
+  "conversions": {
+   "fL": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Large unstained cells, Abs",
+  "long_name": "Large Unstained Cells, Absolute",
+  "units": [
+   "x10E3/uL",
+   "x10E6/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E3/uL",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.123",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "LUC",
+  "conversions": {
+   "x10E3/uL": [
+    1,
+    0
+   ],
+   "x10E6/uL": [
+    1000,
+    0
+   ],
+   "x10E9/L": [
+    1,
+    0
+   ],
+   "x10E12/L": [
+    1000,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Albumin",
+  "long_name": "Albumin",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "g/dL",
+   "g/L",
+   "mg/mL"
+  ],
+  "default_units": "g/dL",
+  "low_male": 3.5,
+  "high_male": 5.5,
+  "low_female": 3.5,
+  "high_female": 5.5,
+  "clalit_code": "lab.21100",
+  "ukbb_code": "30600",
+  "ukbb_units": "g/L",
+  "file": "ALBUMIN",
+  "conversions": {
+   "mmol/L": [
+    6.646,
+    0
+   ],
+   "umol/L": [
+    0.006646,
+    0
+   ],
+   "g/dL": [
+    1,
+    0
+   ],
+   "g/L": [
+    0.1,
+    0
+   ],
+   "mg/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Total Cholesterol",
+  "long_name": "Total Cholesterol",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": null,
+  "high_male": 200,
+  "low_female": null,
+  "high_female": 200,
+  "clalit_code": "lab.21200",
+  "ukbb_code": "30690",
+  "ukbb_units": "mmol/L",
+  "file": "CHOLESTEROL",
+  "conversions": {
+   "mmol/L": [
+    38.665,
+    0
+   ],
+   "umol/L": [
+    0.038665,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Triglycerides",
+  "long_name": "Triglycerides",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": null,
+  "high_male": 150,
+  "low_female": null,
+  "high_female": 150,
+  "clalit_code": "lab.21300",
+  "ukbb_code": "30870",
+  "ukbb_units": "mmol/L",
+  "file": "TRIGLYCERIDES",
+  "conversions": {
+   "mmol/L": [
+    88.5,
+    0
+   ],
+   "umol/L": [
+    0.0885,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "BMI",
+  "long_name": "Body Mass Index (BMI)",
+  "units": [
+   "kg/m2"
+  ],
+  "default_units": "kg/m2",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "marker.BMI",
+  "ukbb_code": "21001",
+  "ukbb_units": "kg/m2",
+  "file": "BMI",
+  "conversions": {
+   "kg/m2": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Iron",
+  "long_name": "Iron",
+  "units": [
+   "umol/L",
+   "mmol/L",
+   "ug/dL",
+   "ug/L",
+   "ng/mL",
+   "mg/L"
+  ],
+  "default_units": "ug/dL",
+  "low_male": 50,
+  "high_male": 150,
+  "low_female": 50,
+  "high_female": 150,
+  "clalit_code": "lab.23100",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "IRON",
+  "conversions": {
+   "umol/L": [
+    5.5845,
+    0
+   ],
+   "mmol/L": [
+    5584,
+    0
+   ],
+   "ug/dL": [
+    1,
+    0
+   ],
+   "ug/L": [
+    0.1,
+    0
+   ],
+   "ng/mL": [
+    0.1,
+    0
+   ],
+   "mg/L": [
+    100,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Transferrin",
+  "long_name": "Transferrin",
+  "units": [
+   "umol/L",
+   "mg/dL",
+   "mg/mL",
+   "g/L"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 200,
+  "high_male": 400,
+  "low_female": 200,
+  "high_female": 400,
+  "clalit_code": "lab.23200",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "TRANSFERRIN",
+  "conversions": {
+   "umol/L": [
+    7.96,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/mL": [
+    100,
+    0
+   ],
+   "g/L": [
+    100,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Ferritin",
+  "long_name": "Ferritin",
+  "units": [
+   "nmol/L",
+   "pmol/L",
+   "ng/mL",
+   "ug/L",
+   "ug/dL"
+  ],
+  "default_units": "ng/mL",
+  "low_male": 24,
+  "high_male": 336,
+  "low_female": 11,
+  "high_female": 307,
+  "clalit_code": "lab.91200",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "FERRITIN",
+  "conversions": {
+   "nmol/L": [
+    445,
+    0
+   ],
+   "pmol/L": [
+    0.445,
+    0
+   ],
+   "ng/mL": [
+    1,
+    0
+   ],
+   "ug/L": [
+    1,
+    0
+   ],
+   "ug/dL": [
+    10,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "PDW",
+  "long_name": "Platelet Distribution Width (PDW)",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.112",
+  "ukbb_code": "30110",
+  "ukbb_units": "%",
+  "file": "PDW",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "MPXI",
+  "long_name": "MPXI",
+  "units": [
+   null
+  ],
+  "default_units": null,
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.124",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "MPXI"
+ },
+ {
+  "short_name": "Total Globulin",
+  "long_name": "Total Globulin",
+  "units": [
+   "g/dL",
+   "g/L"
+  ],
+  "default_units": "g/dL",
+  "low_male": 2,
+  "high_male": 3.5,
+  "low_female": 2,
+  "high_female": 3.5,
+  "clalit_code": "lab.36400",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "GLOBULIN",
+  "conversions": {
+   "g/dL": [
+    1,
+    0
+   ],
+   "g/L": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "PCT",
+  "long_name": "Procalcitonin (PCT)",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.111",
+  "ukbb_code": "30090",
+  "ukbb_units": "%",
+  "file": "PCT",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "HDW",
+  "long_name": "Hemoglobin Distribution Width (HDW)",
+  "units": [
+   "mmol/L",
+   "g/dL",
+   "g/L",
+   "mg/mL"
+  ],
+  "default_units": "g/dL",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.117",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "HDW",
+  "conversions": {
+   "mmol/L": [
+    1.61,
+    0
+   ],
+   "g/dL": [
+    1,
+    0
+   ],
+   "g/L": [
+    0.1,
+    0
+   ],
+   "mg/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Fibrinogen",
+  "long_name": "Fibrinogen",
+  "units": [
+   "g/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 200,
+  "high_male": 400,
+  "low_female": 200,
+  "high_female": 400,
+  "clalit_code": "lab.17704",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "FIBRINOGEN",
+  "conversions": {
+   "g/L": [
+    100,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "CH",
+  "long_name": "CH",
+  "units": [
+   null
+  ],
+  "default_units": null,
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.166",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "CH"
+ },
+ {
+  "short_name": "Chloride",
+  "long_name": "Chloride",
+  "units": [
+   "mmol/L",
+   "mEq/L"
+  ],
+  "default_units": "mmol/L",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.25403",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "Cl",
+  "conversions": {
+   "mmol/L": [
+    1,
+    0
+   ],
+   "mEq/L": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Macrocytic",
+  "long_name": "Macrocytic",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.126",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "MACROperc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Microcytic",
+  "long_name": "Microcytic",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.127",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "MICR_perc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Hyperchromic",
+  "long_name": "Hyperchromic",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.128",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "HYPERperc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Hypochromic",
+  "long_name": "Hypochromic",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.129",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "HYPO_perc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Lymphocytes, Abs",
+  "long_name": "Lymphocytes, Absolute",
+  "units": [
+   "x10E3/uL",
+   "x10E6/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E3/uL",
+  "low_male": 1,
+  "high_male": 4,
+  "low_female": 1,
+  "high_female": 4,
+  "clalit_code": "lab.140",
+  "ukbb_code": "30120",
+  "ukbb_units": "x10E3/uL",
+  "file": "LYMP(abs)",
+  "conversions": {
+   "x10E3/uL": [
+    1,
+    0
+   ],
+   "x10E6/uL": [
+    1000,
+    0
+   ],
+   "x10E9/L": [
+    1,
+    0
+   ],
+   "x10E12/L": [
+    1000,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Lymphocytes, %",
+  "long_name": "Lymphocytes, %",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": 30,
+  "high_male": 45,
+  "low_female": 30,
+  "high_female": 45,
+  "clalit_code": "lab.141",
+  "ukbb_code": "30180",
+  "ukbb_units": "%",
+  "file": "LYMperc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Neutrophils, Abs",
+  "long_name": "Neutrophils, Absolute",
+  "units": [
+   "x10E3/uL",
+   "x10E6/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E3/uL",
+  "low_male": 2,
+  "high_male": 8.25,
+  "low_female": 2,
+  "high_female": 8.25,
+  "clalit_code": "lab.142",
+  "ukbb_code": "30140",
+  "ukbb_units": "x10E3/uL",
+  "file": "NEUT(abs)",
+  "conversions": {
+   "x10E3/uL": [
+    1,
+    0
+   ],
+   "x10E6/uL": [
+    1000,
+    0
+   ],
+   "x10E9/L": [
+    1,
+    0
+   ],
+   "x10E12/L": [
+    1000,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Neutrophils, %",
+  "long_name": "Neutrophils, %",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": 50,
+  "high_male": 70,
+  "low_female": 50,
+  "high_female": 70,
+  "clalit_code": "lab.143",
+  "ukbb_code": "30200",
+  "ukbb_units": "%",
+  "file": "NEUTperc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Monocytes, Abs",
+  "long_name": "Monocytes, Absolute",
+  "units": [
+   "x10E3/uL",
+   "x10E6/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E3/uL",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.144",
+  "ukbb_code": "30130",
+  "ukbb_units": "x10E3/uL",
+  "file": "MONO(abs)",
+  "conversions": {
+   "x10E3/uL": [
+    1,
+    0
+   ],
+   "x10E6/uL": [
+    1000,
+    0
+   ],
+   "x10E9/L": [
+    1,
+    0
+   ],
+   "x10E12/L": [
+    1000,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Monocytes, %",
+  "long_name": "Monocytes, %",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": 0,
+  "high_male": 6,
+  "low_female": 0,
+  "high_female": 6,
+  "clalit_code": "lab.145",
+  "ukbb_code": "30190",
+  "ukbb_units": "%",
+  "file": "MONperc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Eosinophils, Abs",
+  "long_name": "Eosinophils, Absolute",
+  "units": [
+   "x10E3/uL",
+   "x10E6/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E3/uL",
+  "low_male": 0,
+  "high_male": 0.5,
+  "low_female": 0,
+  "high_female": 0.5,
+  "clalit_code": "lab.146",
+  "ukbb_code": "30150",
+  "ukbb_units": "x10E3/uL",
+  "file": "EOS(abs)",
+  "conversions": {
+   "x10E3/uL": [
+    1,
+    0
+   ],
+   "x10E6/uL": [
+    1000,
+    0
+   ],
+   "x10E9/L": [
+    1,
+    0
+   ],
+   "x10E12/L": [
+    1000,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Eosinophils, %",
+  "long_name": "Eosinophils, %",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": 0,
+  "high_male": 3,
+  "low_female": 0,
+  "high_female": 3,
+  "clalit_code": "lab.147",
+  "ukbb_code": "30210",
+  "ukbb_units": "%",
+  "file": "EOS_perc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Basophils, Abs",
+  "long_name": "Basophils, Absolute",
+  "units": [
+   "x10E3/uL",
+   "x10E6/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E3/uL",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.148",
+  "ukbb_code": "30160",
+  "ukbb_units": "x10E3/uL",
+  "file": "BASOPHILES_abs",
+  "conversions": {
+   "x10E3/uL": [
+    1,
+    0
+   ],
+   "x10E6/uL": [
+    1000,
+    0
+   ],
+   "x10E9/L": [
+    1,
+    0
+   ],
+   "x10E12/L": [
+    1000,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Basophils, %",
+  "long_name": "Basophils, %",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": 0,
+  "high_male": 1,
+  "low_female": 0,
+  "high_female": 1,
+  "clalit_code": "lab.149",
+  "ukbb_code": "30220",
+  "ukbb_units": "%",
+  "file": "BASO_perc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Microcytic:Hypochromic",
+  "long_name": "Microcytic/Hypochromic Ratio",
+  "units": [
+   "",
+   "ratio units"
+  ],
+  "default_units": null,
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.172",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "MICROperc_HYPOperc"
+ },
+ {
+  "short_name": "Glucose",
+  "long_name": "Glucose, Fasting",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 70,
+  "high_male": 99,
+  "low_female": 70,
+  "high_female": 99,
+  "clalit_code": "lab.20100",
+  "ukbb_code": "30740",
+  "ukbb_units": "mmol/L",
+  "file": "GLUCOSE_BLOOD",
+  "conversions": {
+   "mmol/L": [
+    18.016,
+    0
+   ],
+   "umol/L": [
+    0.018016,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Urea",
+  "long_name": "Urea",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 17.2,
+  "high_male": 42.9,
+  "low_female": 17.2,
+  "high_female": 42.9,
+  "clalit_code": "lab.20200",
+  "ukbb_code": "30670",
+  "ukbb_units": "mmol/L",
+  "file": "UREA_BLOOD",
+  "conversions": {
+   "mmol/L": [
+    6.006,
+    0
+   ],
+   "umol/L": [
+    0.006,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Creatinine",
+  "long_name": "Creatinine",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 0.7,
+  "high_male": 1.3,
+  "low_female": 0.5,
+  "high_female": 1.1,
+  "clalit_code": "lab.20300",
+  "ukbb_code": "30700",
+  "ukbb_units": "umol/L",
+  "file": "CREATININE_BLOOD",
+  "conversions": {
+   "mmol/L": [
+    11.312,
+    0
+   ],
+   "umol/L": [
+    0.011312,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Uric Acid",
+  "long_name": "Uric Acid",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 3,
+  "high_male": 7,
+  "low_female": 3,
+  "high_female": 7,
+  "clalit_code": "lab.20400",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "URIC_ACID_BLOOD",
+  "conversions": {
+   "mmol/L": [
+    16.811,
+    0
+   ],
+   "umol/L": [
+    0.016811,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Calcium",
+  "long_name": "Calcium",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 8.6,
+  "high_male": 10.2,
+  "low_female": 8.6,
+  "high_female": 10.2,
+  "clalit_code": "lab.20800",
+  "ukbb_code": "30680",
+  "ukbb_units": "mmol/L",
+  "file": "CALCIUM_BLOOD",
+  "conversions": {
+   "mmol/L": [
+    4.0078,
+    0
+   ],
+   "umol/L": [
+    0.00401,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Phosphorus",
+  "long_name": "Phosphorus",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 3,
+  "high_male": 4.5,
+  "low_female": 3,
+  "high_female": 4.5,
+  "clalit_code": "lab.20900",
+  "ukbb_code": "30810",
+  "ukbb_units": "mmol/L",
+  "file": "PHOSPHORUS_BLOOD",
+  "conversions": {
+   "mmol/L": [
+    3.1,
+    0
+   ],
+   "umol/L": [
+    0.0031,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Total Protein",
+  "long_name": "Total Protein",
+  "units": [
+   "g/L",
+   "g/dL",
+   "mg/mL"
+  ],
+  "default_units": "g/dL",
+  "low_male": 5.5,
+  "high_male": 9,
+  "low_female": 5.5,
+  "high_female": 9,
+  "clalit_code": "lab.21000",
+  "ukbb_code": "30860",
+  "ukbb_units": "mg/mL",
+  "file": "PROTEIN_TOTAL_BLOOD",
+  "conversions": {
+   "g/L": [
+    0.1,
+    0
+   ],
+   "g/dL": [
+    1,
+    0
+   ],
+   "mg/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "HDL Cholesterol",
+  "long_name": "HDL Cholesterol",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": null,
+  "high_male": 40,
+  "low_female": null,
+  "high_female": 50,
+  "clalit_code": "lab.21400",
+  "ukbb_code": "30760",
+  "ukbb_units": "mmol/L",
+  "file": "CHOLESTEROL_HDL",
+  "conversions": {
+   "mmol/L": [
+    38.665,
+    0
+   ],
+   "umol/L": [
+    0.038665,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "LDL Cholesterol",
+  "long_name": "LDL Cholesterol",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": null,
+  "high_male": 100,
+  "low_female": null,
+  "high_female": 100,
+  "clalit_code": "lab.21500",
+  "ukbb_code": "30780",
+  "ukbb_units": "mmol/L",
+  "file": "CHOLESTEROL_LDL",
+  "conversions": {
+   "mmol/L": [
+    38.665,
+    0
+   ],
+   "umol/L": [
+    0.038665,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Alk. Phosphatase",
+  "long_name": "Alkaline Phosphatase (AP)",
+  "units": [
+   "IU/L",
+   "IU/mL",
+   "mIU/L",
+   "mIU/mL",
+   "uIU/mL",
+   "U/L",
+   "U/mL",
+   "mU/L",
+   "mU/mL",
+   "uU/mL"
+  ],
+  "default_units": "U/L",
+  "low_male": 30,
+  "high_male": 120,
+  "low_female": 30,
+  "high_female": 120,
+  "clalit_code": "lab.21800",
+  "ukbb_code": "30610",
+  "ukbb_units": "U/L",
+  "file": "PHOSPHATASE_ALKALINE",
+  "conversions": {
+   "IU/L": [
+    1,
+    0
+   ],
+   "IU/mL": [
+    1000,
+    0
+   ],
+   "mIU/L": [
+    0.001,
+    0
+   ],
+   "mIU/mL": [
+    1,
+    0
+   ],
+   "uIU/mL": [
+    0.001,
+    0
+   ],
+   "U/L": [
+    1,
+    0
+   ],
+   "U/mL": [
+    1000,
+    0
+   ],
+   "mU/L": [
+    0.001,
+    0
+   ],
+   "mU/mL": [
+    1,
+    0
+   ],
+   "uU/mL": [
+    0.001,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "AST",
+  "long_name": "Aspartate aminotransferase (AST)",
+  "units": [
+   "IU/L",
+   "IU/mL",
+   "mIU/L",
+   "mIU/mL",
+   "uIU/mL",
+   "U/L",
+   "U/mL",
+   "mU/L",
+   "mU/mL",
+   "uU/mL"
+  ],
+  "default_units": "U/L",
+  "low_male": 10,
+  "high_male": 40,
+  "low_female": 10,
+  "high_female": 40,
+  "clalit_code": "lab.22000",
+  "ukbb_code": "30650",
+  "ukbb_units": "U/L",
+  "file": "GLUTAMIC_OXALOACETIC_TRANSAMINASE",
+  "conversions": {
+   "IU/L": [
+    1,
+    0
+   ],
+   "IU/mL": [
+    1000,
+    0
+   ],
+   "mIU/L": [
+    0.001,
+    0
+   ],
+   "mIU/mL": [
+    1,
+    0
+   ],
+   "uIU/mL": [
+    0.001,
+    0
+   ],
+   "U/L": [
+    1,
+    0
+   ],
+   "U/mL": [
+    1000,
+    0
+   ],
+   "mU/L": [
+    0.001,
+    0
+   ],
+   "mU/mL": [
+    1,
+    0
+   ],
+   "uU/mL": [
+    0.001,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "ALT",
+  "long_name": "Alanine aminotransferase (ALT)",
+  "units": [
+   "IU/L",
+   "IU/mL",
+   "mIU/L",
+   "mIU/mL",
+   "uIU/mL",
+   "U/L",
+   "U/mL",
+   "mU/L",
+   "mU/mL",
+   "uU/mL"
+  ],
+  "default_units": "U/L",
+  "low_male": 10,
+  "high_male": 40,
+  "low_female": 10,
+  "high_female": 40,
+  "clalit_code": "lab.22100",
+  "ukbb_code": "30620",
+  "ukbb_units": "U/L",
+  "file": "GLUTAMIC_PYRUVIC_TRANSAMINASE",
+  "conversions": {
+   "IU/L": [
+    1,
+    0
+   ],
+   "IU/mL": [
+    1000,
+    0
+   ],
+   "mIU/L": [
+    0.001,
+    0
+   ],
+   "mIU/mL": [
+    1,
+    0
+   ],
+   "uIU/mL": [
+    0.001,
+    0
+   ],
+   "U/L": [
+    1,
+    0
+   ],
+   "U/mL": [
+    1000,
+    0
+   ],
+   "mU/L": [
+    0.001,
+    0
+   ],
+   "mU/mL": [
+    1,
+    0
+   ],
+   "uU/mL": [
+    0.001,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "GGT",
+  "long_name": "Gamma-glutamyltransferase (GGT)",
+  "units": [
+   "IU/L",
+   "IU/mL",
+   "mIU/L",
+   "mIU/mL",
+   "uIU/mL",
+   "U/L",
+   "U/mL",
+   "mU/L",
+   "mU/mL",
+   "uU/mL"
+  ],
+  "default_units": "U/L",
+  "low_male": 9,
+  "high_male": 50,
+  "low_female": 8,
+  "high_female": 40,
+  "clalit_code": "lab.22200",
+  "ukbb_code": "30730",
+  "ukbb_units": "U/L",
+  "file": "GAMMA_GLUTAMYL_TRANSPEPTIDASE",
+  "conversions": {
+   "IU/L": [
+    1,
+    0
+   ],
+   "IU/mL": [
+    1000,
+    0
+   ],
+   "mIU/L": [
+    0.001,
+    0
+   ],
+   "mIU/mL": [
+    1,
+    0
+   ],
+   "uIU/mL": [
+    0.001,
+    0
+   ],
+   "U/L": [
+    1,
+    0
+   ],
+   "U/mL": [
+    1000,
+    0
+   ],
+   "mU/L": [
+    0.001,
+    0
+   ],
+   "mU/mL": [
+    1,
+    0
+   ],
+   "uU/mL": [
+    0.001,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "LDH",
+  "long_name": "Lactate dehydrogenase (LDH)",
+  "units": [
+   "IU/L",
+   "IU/mL",
+   "mIU/L",
+   "mIU/mL",
+   "uIU/mL",
+   "U/L",
+   "U/mL",
+   "mU/L",
+   "mU/mL",
+   "uU/mL"
+  ],
+  "default_units": "U/L",
+  "low_male": 105,
+  "high_male": 333,
+  "low_female": 105,
+  "high_female": 333,
+  "clalit_code": "lab.22300",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "LACTIC_DEHYDROGENASE_LDH__BLOOD",
+  "conversions": {
+   "IU/L": [
+    1,
+    0
+   ],
+   "IU/mL": [
+    1000,
+    0
+   ],
+   "mIU/L": [
+    0.001,
+    0
+   ],
+   "mIU/mL": [
+    1,
+    0
+   ],
+   "uIU/mL": [
+    0.001,
+    0
+   ],
+   "U/L": [
+    1,
+    0
+   ],
+   "U/mL": [
+    1000,
+    0
+   ],
+   "mU/L": [
+    0.001,
+    0
+   ],
+   "mU/mL": [
+    1,
+    0
+   ],
+   "uU/mL": [
+    0.001,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "CPK",
+  "long_name": "Creatine Phospho-Kinase (CPK)",
+  "units": [
+   "IU/L",
+   "IU/mL",
+   "mIU/L",
+   "mIU/mL",
+   "uIU/mL",
+   "U/L",
+   "U/mL",
+   "mU/L",
+   "mU/mL",
+   "uU/mL"
+  ],
+  "default_units": "U/L",
+  "low_male": 55,
+  "high_male": 170,
+  "low_female": 30,
+  "high_female": 135,
+  "clalit_code": "lab.22500",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "CK_CREAT.KINASE_CPK",
+  "conversions": {
+   "IU/L": [
+    1,
+    0
+   ],
+   "IU/mL": [
+    1000,
+    0
+   ],
+   "mIU/L": [
+    0.001,
+    0
+   ],
+   "mIU/mL": [
+    1,
+    0
+   ],
+   "uIU/mL": [
+    0.001,
+    0
+   ],
+   "U/L": [
+    1,
+    0
+   ],
+   "U/mL": [
+    1000,
+    0
+   ],
+   "mU/L": [
+    0.001,
+    0
+   ],
+   "mU/mL": [
+    1,
+    0
+   ],
+   "uU/mL": [
+    0.001,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Total Bilirubin",
+  "long_name": "Total Bilirubin",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 0.3,
+  "high_male": 1,
+  "low_female": 0.3,
+  "high_female": 1,
+  "clalit_code": "lab.23300",
+  "ukbb_code": "30840",
+  "ukbb_units": "umol/L",
+  "file": "BILIRUBIN_TOTAL",
+  "conversions": {
+   "mmol/L": [
+    58.467,
+    0
+   ],
+   "umol/L": [
+    0.058467,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Direct Bilirubin",
+  "long_name": "Direct Bilirubin",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 0.1,
+  "high_male": 0.3,
+  "low_female": 0.1,
+  "high_female": 0.3,
+  "clalit_code": "lab.23400",
+  "ukbb_code": "30660",
+  "ukbb_units": "umol/L",
+  "file": "BILIRUBIN_DIRECT",
+  "conversions": {
+   "mmol/L": [
+    58.467,
+    0
+   ],
+   "umol/L": [
+    0.058467,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Hemoglobin A1c",
+  "long_name": "Hemoglobin A1c",
+  "units": [
+   "%",
+   "mmol/mol"
+  ],
+  "default_units": "%",
+  "low_male": 4,
+  "high_male": 5.6,
+  "low_female": 4,
+  "high_female": 5.6,
+  "clalit_code": "lab.25203",
+  "ukbb_code": "30750",
+  "ukbb_units": "mmol/mol",
+  "file": "HEMOGLOBIN_A1C_CALCULATED",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ],
+   "mmol/mol": [
+    0.09149967975112094,
+    2.15
+   ]
+  }
+ },
+ {
+  "short_name": "Sodium",
+  "long_name": "Sodium",
+  "units": [
+   "mmol/L",
+   "mEq/L"
+  ],
+  "default_units": "mmol/L",
+  "low_male": 136,
+  "high_male": 145,
+  "low_female": 136,
+  "high_female": 145,
+  "clalit_code": "lab.25401",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "SODIUM",
+  "conversions": {
+   "mmol/L": [
+    1,
+    0
+   ],
+   "mEq/L": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Potassium",
+  "long_name": "Potassium",
+  "units": [
+   "mmol/L",
+   "mEq/L"
+  ],
+  "default_units": "mmol/L",
+  "low_male": 3.5,
+  "high_male": 5,
+  "low_female": 3.5,
+  "high_female": 5,
+  "clalit_code": "lab.25402",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "POTASSIUM",
+  "conversions": {
+   "mmol/L": [
+    1,
+    0
+   ],
+   "mEq/L": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Vitamin D (25-OH)",
+  "long_name": "Vitamin D, 25-Hydroxy",
+  "units": [
+   "nmol/L",
+   "ng/mL",
+   "ug/L",
+   "ug/dL"
+  ],
+  "default_units": "nmol/L",
+  "low_male": 74.9,
+  "high_male": 150,
+  "low_female": 74.9,
+  "high_female": 150,
+  "clalit_code": "lab.27300",
+  "ukbb_code": "30890",
+  "ukbb_units": "nmol/L",
+  "file": "VITAMIN_D3_25_0H_RIA",
+  "conversions": {
+   "nmol/L": [
+    1,
+    0
+   ],
+   "ng/mL": [
+    2.496,
+    0
+   ],
+   "ug/L": [
+    2.496,
+    0
+   ],
+   "ug/dL": [
+    24.96,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Microalbumin:Creatinine",
+  "long_name": "Microalbumin/Creatinine Ratio",
+  "units": [
+   "ug/mg",
+   "mg/g",
+   "mg/mg",
+   "ug/g"
+  ],
+  "default_units": "ug/mg",
+  "low_male": null,
+  "high_male": 30,
+  "low_female": null,
+  "high_female": 30,
+  "clalit_code": "lab.35000",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "M.ALBUM_CREAT_RATIO",
+  "conversions": {
+   "ug/mg": [
+    1,
+    0
+   ],
+   "mg/g": [
+    1,
+    0
+   ],
+   "mg/mg": [
+    1000,
+    0
+   ],
+   "ug/g": [
+    0.001,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Urine Creatinine",
+  "long_name": "Creatinine (Urine)",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.41500",
+  "ukbb_code": "30510",
+  "ukbb_units": "umol/L",
+  "file": "CREATININE_URINE_SAMPLE",
+  "conversions": {
+   "mmol/L": [
+    11.312,
+    0
+   ],
+   "umol/L": [
+    0.011312,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Urine Microalbumin",
+  "long_name": "Microalbumin (Urine)",
+  "units": [
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/L",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.46700",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "MICROALBU_U_SAMP",
+  "conversions": {
+   "mg/dL": [
+    10,
+    0
+   ],
+   "mg/L": [
+    1,
+    0
+   ],
+   "ug/mL": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Non-HDL",
+  "long_name": "Non-HDL Cholesterol",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.520706",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "NON_HDL_CHOLESTEROL",
+  "conversions": {
+   "mmol/L": [
+    38.665,
+    0
+   ],
+   "umol/L": [
+    0.038665,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "TSH",
+  "long_name": "Thyroid-Stimulating Hormone (TSH)",
+  "units": [
+   "IU/L",
+   "IU/mL",
+   "mIU/L",
+   "mIU/mL",
+   "uIU/mL",
+   "U/L",
+   "U/mL",
+   "mU/L",
+   "mU/mL",
+   "uU/mL"
+  ],
+  "default_units": "mIU/L",
+  "low_male": 0.5,
+  "high_male": 4,
+  "low_female": 0.5,
+  "high_female": 4,
+  "clalit_code": "lab.102100",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "TSH_THYROID_STIMULATING_HORMONE",
+  "conversions": {
+   "IU/L": [
+    1000,
+    0
+   ],
+   "IU/mL": [
+    1000000,
+    0
+   ],
+   "mIU/L": [
+    1,
+    0
+   ],
+   "mIU/mL": [
+    1000,
+    0
+   ],
+   "uIU/mL": [
+    1,
+    0
+   ],
+   "U/L": [
+    1000,
+    0
+   ],
+   "U/mL": [
+    1000000,
+    0
+   ],
+   "mU/L": [
+    1,
+    0
+   ],
+   "mU/mL": [
+    1000,
+    0
+   ],
+   "uU/mL": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "T3, Free",
+  "long_name": "Triiodothyronine (T3), Free",
+  "units": [
+   "pmol/L",
+   "pg/mL",
+   "pg/dL",
+   "ng/dL",
+   "ng/L"
+  ],
+  "default_units": "pmol/L",
+  "low_male": 3.5,
+  "high_male": 6.5,
+  "low_female": 3.5,
+  "high_female": 6.5,
+  "clalit_code": "lab.102300",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "T3_FREE",
+  "conversions": {
+   "pmol/L": [
+    1,
+    0
+   ],
+   "pg/mL": [
+    1.5361,
+    0
+   ],
+   "pg/dL": [
+    0.0154,
+    0
+   ],
+   "ng/dL": [
+    15.361,
+    0
+   ],
+   "ng/L": [
+    1.5361,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "T4, Free",
+  "long_name": "Thyroxine (T4), Free (Direct)",
+  "units": [
+   "pmol/L",
+   "pg/mL",
+   "ng/mL",
+   "ng/dL",
+   "ng/L"
+  ],
+  "default_units": "pmol/L",
+  "low_male": 10.3,
+  "high_male": 23.2,
+  "low_female": 10.3,
+  "high_female": 23.2,
+  "clalit_code": "lab.102500",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "T4_FREE",
+  "conversions": {
+   "pmol/L": [
+    1,
+    0
+   ],
+   "pg/mL": [
+    1.2872,
+    0
+   ],
+   "ng/mL": [
+    1287.2,
+    0
+   ],
+   "ng/dL": [
+    12.872,
+    0
+   ],
+   "ng/L": [
+    1.2872,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Blood Pressure, Systolic",
+  "long_name": "Systolic Blood Pressure",
+  "units": [
+   "mmHg"
+  ],
+  "default_units": "mmHg",
+  "low_male": null,
+  "high_male": 130,
+  "low_female": null,
+  "high_female": 130,
+  "clalit_code": "marker.bp.high",
+  "ukbb_code": "4080",
+  "ukbb_units": "mmHg",
+  "file": "BP SYSTOLIC",
+  "conversions": {
+   "mmHg": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Blood Pressure, Diastolic",
+  "long_name": "Diastolic Blood Pressure",
+  "units": [
+   "mmHg"
+  ],
+  "default_units": "mmHg",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "marker.bp.low",
+  "ukbb_code": "4079",
+  "ukbb_units": "mmHg",
+  "file": "BP DIASTOLIC",
+  "conversions": {
+   "mmHg": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Urine Specific Gravity",
+  "long_name": "Specific Gravity (Urine)",
+  "units": [
+   null
+  ],
+  "default_units": null,
+  "low_male": 1.002,
+  "high_male": 1.03,
+  "low_female": 1.002,
+  "high_female": 1.03,
+  "clalit_code": "lab.9904",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "SPECIFIC_GRAVITY"
+ },
+ {
+  "short_name": "Urine pH",
+  "long_name": "pH",
+  "units": [
+   null
+  ],
+  "default_units": null,
+  "low_male": 4.5,
+  "high_male": 8,
+  "low_female": 4.5,
+  "high_female": 8,
+  "clalit_code": "lab.9911",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "PH_u"
+ },
+ {
+  "short_name": "PT, INR",
+  "long_name": "Prothrombin Time (PT), INR",
+  "units": [
+   "INR"
+  ],
+  "default_units": "INR",
+  "low_male": 0.8,
+  "high_male": 1.2,
+  "low_female": 0.8,
+  "high_female": 1.2,
+  "clalit_code": "lab.17601",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "PT_INR",
+  "conversions": {
+   "INR": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "PT, sec",
+  "long_name": "Prothrombin Time (PT), seconds",
+  "units": [
+   "seconds"
+  ],
+  "default_units": "seconds",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.17602",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "PT_SEC",
+  "conversions": {
+   "seconds": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "PT, %",
+  "long_name": "Prothrombin Time (PT), %",
+  "units": [
+   "%"
+  ],
+  "default_units": "%",
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.17603",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "PT_perc",
+  "conversions": {
+   "%": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Vitamin B12",
+  "long_name": "Vitamin B12",
+  "units": [
+   "pmol/L",
+   "pg/mL",
+   "pg/dL",
+   "pg/L",
+   "ng/L"
+  ],
+  "default_units": "pmol/L",
+  "low_male": 148,
+  "high_male": 590,
+  "low_female": 148,
+  "high_female": 590,
+  "clalit_code": "lab.27100",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "VITAMIN_B12",
+  "conversions": {
+   "pmol/L": [
+    1,
+    0
+   ],
+   "pg/mL": [
+    0.7378,
+    0
+   ],
+   "pg/dL": [
+    0.0074,
+    0
+   ],
+   "pg/L": [
+    0.00074,
+    0
+   ],
+   "ng/L": [
+    0.7378,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "PSA",
+  "long_name": "Prostate Specific Antigen (PSA)",
+  "units": [
+   "ng/dL",
+   "ng/mL",
+   "ng/L",
+   "ug/L"
+  ],
+  "default_units": "ng/mL",
+  "low_male": 0,
+  "high_male": 3.5,
+  "low_female": 0,
+  "high_female": 3.5,
+  "clalit_code": "lab.91900",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "PSA_PROSTATIC_SPECIFIC_ANTIGEN",
+  "conversions": {
+   "ng/dL": [
+    0.01,
+    0
+   ],
+   "ng/mL": [
+    1,
+    0
+   ],
+   "ng/L": [
+    0.001,
+    0
+   ],
+   "ug/L": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "ESR",
+  "long_name": "Erythrocyte Sedimentation Rate (ESR)",
+  "units": [
+   "mm/h"
+  ],
+  "default_units": "mm/h",
+  "low_male": 0,
+  "high_male": 15,
+  "low_female": 0,
+  "high_female": 20,
+  "clalit_code": "lab.400",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "SEDIMENTATION_RATE",
+  "conversions": {
+   "mm/h": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "aPTT, sec",
+  "long_name": "aPTT, seconds",
+  "units": [
+   "seconds"
+  ],
+  "default_units": "seconds",
+  "low_male": 25,
+  "high_male": 35,
+  "low_female": 25,
+  "high_female": 35,
+  "clalit_code": "lab.17702",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "APTT_sec",
+  "conversions": {
+   "seconds": [
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "CRP",
+  "long_name": "C-Reactive Protein, Quant (CRP)",
+  "units": [
+   "nmol/L",
+   "mg/L",
+   "mg/dL",
+   "ug/mL",
+   "g/L"
+  ],
+  "default_units": "mg/dL",
+  "low_male": null,
+  "high_male": 0.8,
+  "low_female": null,
+  "high_female": 0.8,
+  "clalit_code": "lab.60200",
+  "ukbb_code": "30710",
+  "ukbb_units": "mg/L",
+  "file": "C_REACTIVE_PROTEIN_CRP",
+  "conversions": {
+   "nmol/L": [
+    0.0105,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ],
+   "g/L": [
+    100,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Amylase",
+  "long_name": "Amylase",
+  "units": [
+   "IU/L",
+   "IU/mL",
+   "mIU/L",
+   "mIU/mL",
+   "uIU/mL",
+   "U/L",
+   "U/mL",
+   "mU/L",
+   "mU/mL",
+   "uU/mL"
+  ],
+  "default_units": "U/L",
+  "low_male": 25,
+  "high_male": 125,
+  "low_female": 25,
+  "high_female": 125,
+  "clalit_code": "lab.23000",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "AMYLASE_BLOOD",
+  "conversions": {
+   "IU/L": [
+    1,
+    0
+   ],
+   "IU/mL": [
+    1000,
+    0
+   ],
+   "mIU/L": [
+    0.001,
+    0
+   ],
+   "mIU/mL": [
+    1,
+    0
+   ],
+   "uIU/mL": [
+    0.001,
+    0
+   ],
+   "U/L": [
+    1,
+    0
+   ],
+   "U/mL": [
+    1000,
+    0
+   ],
+   "mU/L": [
+    0.001,
+    0
+   ],
+   "mU/mL": [
+    1,
+    0
+   ],
+   "uU/mL": [
+    0.001,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Folic Acid",
+  "long_name": "Folic Acid",
+  "units": [
+   "nmol/L",
+   "pmol/L",
+   "ng/mL",
+   "ng/dL",
+   "ng/L",
+   "ug/L"
+  ],
+  "default_units": "nmol/L",
+  "low_male": 4.1,
+  "high_male": 20.4,
+  "low_female": 4.1,
+  "high_female": 20.4,
+  "clalit_code": "lab.31400",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "FOLIC_ACID",
+  "conversions": {
+   "nmol/L": [
+    1,
+    0
+   ],
+   "pmol/L": [
+    0.001,
+    0
+   ],
+   "ng/mL": [
+    2.2655,
+    0
+   ],
+   "ng/dL": [
+    0.022655,
+    0
+   ],
+   "ng/L": [
+    0.0023,
+    0
+   ],
+   "ug/L": [
+    2.2655,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Total:HDL",
+  "long_name": "Total/HDL Cholesterol Ratio",
+  "units": [
+   "",
+   "ratio units"
+  ],
+  "default_units": null,
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.33300",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "CHOLESTEROL_HDL_RATIO"
+ },
+ {
+  "short_name": "Hematocrit:Hemoglobin",
+  "long_name": "Hematocrit/Hemoglobin Ratio",
+  "units": [
+   "",
+   "ratio units"
+  ],
+  "default_units": null,
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.150",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "HCT_HGB_RATIO"
+ },
+ {
+  "short_name": "Magnesium",
+  "long_name": "Magnesium",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 1.2,
+  "high_male": 2.6,
+  "low_female": 1.2,
+  "high_female": 2.6,
+  "clalit_code": "lab.24500",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "MAGNESIUM_BLOOD",
+  "conversions": {
+   "mmol/L": [
+    2.4305,
+    0
+   ],
+   "umol/L": [
+    0.00243,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "aPTT, ratio",
+  "long_name": "aPTT, ratio",
+  "units": [
+   "",
+   "ratio units"
+  ],
+  "default_units": null,
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.17703",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "APTT_R"
+ },
+ {
+  "short_name": "Indirect Bilirubin",
+  "long_name": "Indirect Bilirubin",
+  "units": [
+   "mmol/L",
+   "umol/L",
+   "mg/dL",
+   "mg/L",
+   "ug/mL"
+  ],
+  "default_units": "mg/dL",
+  "low_male": 0.2,
+  "high_male": 0.7,
+  "low_female": 0.2,
+  "high_female": 0.7,
+  "clalit_code": "lab.36200",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "BILIRUBIN_INDIRECT",
+  "conversions": {
+   "mmol/L": [
+    58.467,
+    0
+   ],
+   "umol/L": [
+    0.058467,
+    0
+   ],
+   "mg/dL": [
+    1,
+    0
+   ],
+   "mg/L": [
+    0.1,
+    0
+   ],
+   "ug/mL": [
+    0.1,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "RDW-SD",
+  "long_name": "RDW-SD",
+  "units": [
+   null
+  ],
+  "default_units": null,
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.151",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "RDW_SD"
+ },
+ {
+  "short_name": "RDW-CV",
+  "long_name": "RDW-CV",
+  "units": [
+   null
+  ],
+  "default_units": null,
+  "low_male": null,
+  "high_male": null,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.152",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "RDW_CV"
+ },
+ {
+  "short_name": "LH",
+  "long_name": "Luteinizing Hormone (LH)",
+  "units": [
+   "IU/L",
+   "IU/mL",
+   "mIU/L",
+   "mIU/mL",
+   "uIU/mL",
+   "U/L",
+   "U/mL",
+   "mU/L",
+   "mU/mL",
+   "uU/mL"
+  ],
+  "default_units": "U/L",
+  "low_male": 2,
+  "high_male": 9,
+  "low_female": null,
+  "high_female": null,
+  "clalit_code": "lab.100800",
+  "ukbb_code": null,
+  "ukbb_units": null,
+  "file": "LH_LUTEINIZING_HORMONE",
+  "conversions": {
+   "IU/L": [
+    1,
+    0
+   ],
+   "IU/mL": [
+    1000,
+    0
+   ],
+   "mIU/L": [
+    0.001,
+    0
+   ],
+   "mIU/mL": [
+    1,
+    0
+   ],
+   "uIU/mL": [
+    0.001,
+    0
+   ],
+   "U/L": [
+    1,
+    0
+   ],
+   "U/mL": [
+    1000,
+    0
+   ],
+   "mU/L": [
+    0.001,
+    0
+   ],
+   "mU/mL": [
+    1,
+    0
+   ],
+   "uU/mL": [
+    0.001,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "Estradiol",
+  "long_name": "Estradiol (E2)",
+  "units": [
+   "pmol/L",
+   "pg/mL",
+   "pg/dL",
+   "pg/L",
+   "ng/L"
+  ],
+  "default_units": "pmol/L",
+  "low_male": 73.4,
+  "high_male": 184,
+  "low_female": 36.7,
+  "high_female": 660,
+  "clalit_code": "lab.100500",
+  "ukbb_code": "30800",
+  "ukbb_units": "pmol/L",
+  "file": "ESTRADIOL_E_2",
+  "conversions": {
+   "pmol/L": [
+    1,
+    0
+   ],
+   "pg/mL": [
+    3.6713,
+    0
+   ],
+   "pg/dL": [
+    0.0367,
+    0
+   ],
+   "pg/L": [
+    0.0037,
+    0
+   ],
+   "ng/L": [
+    3.6713,
+    0
+   ]
+  }
+ },
+ {
+  "short_name": "NRBC",
+  "long_name": "Nucleated Red Blood Cells (NRBC)",
+  "units": [
+   "x10E3/uL",
+   "x10E6/uL",
+   "x10E9/L",
+   "x10E12/L"
+  ],
+  "default_units": "x10E3/uL",
+  "low_male": 0,
+  "high_male": 0,
+  "low_female": 0,
+  "high_female": 0,
+  "clalit_code": null,
+  "ukbb_code": "30170",
+  "ukbb_units": "x10E3/uL",
+  "file": "NRBC",
+  "conversions": {
+   "x10E3/uL": [
+    1,
+    0
+   ],
+   "x10E6/uL": [
+    1000,
+    0
+   ],
+   "x10E9/L": [
+    1,
+    0
+   ],
+   "x10E12/L": [
+    1000,
+    0
+   ]
+  }
+ }
+]

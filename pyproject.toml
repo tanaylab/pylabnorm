@@ -24,6 +24,7 @@ packages = ["src/labnorm"]
 
 [tool.ruff]
 line-length = 120
+extend-exclude = ["docs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
