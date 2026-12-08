@@ -129,8 +129,8 @@ def _lab_in_reference(lab: str, reference: str) -> bool:
     return _lab_path(lab, reference).exists()
 
 
-def _check_reference(lab: str, reference: str) -> bool:
-    """Download the reference if needed; warn and return False if it has no data for the lab."""
+def _check_reference(lab: str, reference: str, warn: bool = True) -> bool:
+    """Download the reference if needed; return False (with a warning if ``warn``) if it has no data for the lab."""
     if reference in _DOWNLOADED and not _has_reference(reference):
         logger.warning(
             "The reference data is not in %s. Downloading %s and %s there.",
@@ -140,7 +140,10 @@ def _check_reference(lab: str, reference: str) -> bool:
         )
         download_data()
     if not _lab_in_reference(lab, reference):
-        warnings.warn(f"The {reference} reference has no data for lab {lab}. Returning NA.", UserWarning, stacklevel=3)
+        if warn:
+            warnings.warn(
+                f"The {reference} reference has no data for lab {lab}. Returning NA.", UserWarning, stacklevel=3
+            )
         return False
     return True
 
