@@ -4,4 +4,22 @@ A Python port of the R package labNorm (Mendelson Cohen et al. 2021,
 https://doi.org/10.1038/s41591-021-01468-6).
 """
 
+from ._labs import (
+    LAB_DETAILS,
+    lab_default_units,
+    lab_units,
+    load_creatinine_data,
+    load_hemoglobin_data,
+    ukbb_labs,
+)
+
 __version__ = "0.1.0"
+
+__all__ = [
+    "LAB_DETAILS",
+    "lab_default_units",
+    "lab_units",
+    "load_creatinine_data",
+    "load_hemoglobin_data",
+    "ukbb_labs",
+]
