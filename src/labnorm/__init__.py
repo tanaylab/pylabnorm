@@ -12,6 +12,7 @@ from ._labs import (
     load_hemoglobin_data,
     ukbb_labs,
 )
+from ._multi import normalize_clalit, normalize_multi, normalize_multi_clalit, normalize_multi_ukbb, normalize_ukbb
 from ._normalize import normalize
 from ._reference import data_downloaded, download_data
 from ._units import convert_units
@@ -28,5 +29,10 @@ __all__ = [
     "load_creatinine_data",
     "load_hemoglobin_data",
     "normalize",
+    "normalize_clalit",
+    "normalize_multi",
+    "normalize_multi_clalit",
+    "normalize_multi_ukbb",
+    "normalize_ukbb",
     "ukbb_labs",
 ]
