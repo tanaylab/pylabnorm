@@ -114,7 +114,6 @@
   "short_name": "Hematocrit",
   "long_name": "Hematocrit",
   "units": [
-   "",
    "ratio units",
    "L/L",
    "%"
@@ -129,10 +128,6 @@
   "ukbb_units": "%",
   "file": "HCT",
   "conversions": {
-   "": [
-    1,
-    0
-   ],
    "ratio units": [
     100,
     0

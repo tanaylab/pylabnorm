@@ -26,3 +26,18 @@ def test_demo_npz_format():
         assert len(z["offsets"]) == len(z["groups"]) + 1
         assert "50.male" in set(z["groups"].tolist())
         assert z["value"].dtype == np.float64
+
+
+def test_hematocrit_has_no_empty_unit():
+    labs = json.loads((DATA / "labs.json").read_text())
+    hct = next(lab for lab in labs if lab["short_name"] == "Hematocrit")
+    assert hct["units"] == ["ratio units", "L/L", "%"]
+    # every lab with default units can convert each of its units
+    assert all(set(lab["conversions"]) == set(lab["units"]) for lab in labs if lab["default_units"] is not None)
+
+
+def test_demo_has_no_negative_values():
+    # no lab except MPXI (which has no demo data) can be negative
+    for npz in (DATA / "Clalit-demo").iterdir():
+        with np.load(npz) as z:
+            assert z["value"].min() >= 0, npz.name

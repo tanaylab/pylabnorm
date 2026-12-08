@@ -1,10 +1,13 @@
 # Export the data of the R package labNorm to plain files that data-raw/build_data.py turns into
 # the Python package's data.
 #
-# Usage: Rscript export_from_r.R <labnorm_src> <out_dir>
+# Usage: Rscript export_from_r.R <labnorm_src> <out_dir> [<r_data_dir>]
+#
+# <r_data_dir> (default <out_dir>/r-data) holds R's Clalit/ and UKBB/ reference data; it is downloaded with
+# ln_download_data if missing. The references are read with labNorm's load_quantiles(), so the export holds
+# what R normalizes with (e.g. without the negative values that it drops from the Clalit data).
 #
 # Writes into <out_dir>:
-#   r-data/                      the R reference data (downloaded with ln_download_data if missing)
 #   labs.json                    one object per LAB_DETAILS row
 #   examples/hemoglobin_data.csv, examples/creatinine_data.csv
 #   csv/<Reference>/<file>.csv.gz  columns group,value,quantile for Clalit, UKBB and Clalit-demo
@@ -17,13 +20,13 @@ suppressPackageStartupMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-stopifnot(length(args) == 2)
+stopifnot(length(args) %in% 2:3)
 labnorm_src <- args[1]
 out_dir <- args[2]
+r_data <- if (length(args) == 3) args[3] else file.path(out_dir, "r-data")
 
 pkgload::load_all(labnorm_src, quiet = TRUE)
 
-r_data <- file.path(out_dir, "r-data")
 if (!file.exists(file.path(r_data, "Clalit", "WBC.rds"))) {
     dir.create(r_data, recursive = TRUE, showWarnings = FALSE)
     ln_download_data(dir = r_data)
@@ -109,9 +112,12 @@ write_reference <- function(funcs_by_file, reference) {
     message(reference, ": ", length(funcs_by_file), " labs")
 }
 
+options(labNorm.dir = normalizePath(r_data))
 for (reference in c("Clalit", "UKBB")) {
     files <- sub("\\.rds$", "", list.files(file.path(r_data, reference), pattern = "\\.rds$"))
-    funcs_by_file <- setNames(lapply(files, function(f) readRDS(file.path(r_data, reference, paste0(f, ".rds")))), files)
+    labs <- LAB_DETAILS$short_name[LAB_TO_FILENAME[LAB_DETAILS$short_name] %in% files]
+    stopifnot(setequal(LAB_TO_FILENAME[labs], files))
+    funcs_by_file <- setNames(lapply(labs, function(lab) load_quantiles(reference, lab)), LAB_TO_FILENAME[labs])
     write_reference(funcs_by_file, reference)
 }
 
