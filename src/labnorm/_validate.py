@@ -1,9 +1,12 @@
 """Input handling and validation shared by the public functions."""
 
+import warnings
+
 import numpy as np
 import pandas as pd
 
 from ._labs import _is_na
+from ._reference import AGE_LIMITS
 
 
 def _as_array(x, n: int | None = None) -> np.ndarray:
@@ -33,3 +36,30 @@ def _na_to_none(arr: np.ndarray) -> np.ndarray:
 
 def _fmt(values) -> str:
     return ", ".join("NA" if v is None else f'"{v}"' for v in values)
+
+
+def _as_sex(sex, n: int | None = None) -> np.ndarray:
+    return _na_to_none(_as_array(sex, n))
+
+
+def _validate_na(age: np.ndarray, sex: np.ndarray, values: np.ndarray) -> None:
+    for name, missing in (
+        ("age", np.isnan(age).any()),
+        ("sex", None in sex.tolist()),
+        ("values", np.isnan(values).any()),
+    ):
+        if missing:
+            raise ValueError(f"Missing values in {name}.")
+
+
+def _validate_age_and_sex(age: np.ndarray, sex: np.ndarray, reference: str) -> None:
+    lo, hi = AGE_LIMITS[reference]
+    if np.any(age < lo):
+        warnings.warn(f"Age must be at least {lo} for {reference}.", UserWarning, stacklevel=3)
+    if np.any(age > hi):
+        warnings.warn(f"Age must be at most {hi} for {reference}.", UserWarning, stacklevel=3)
+    bad = list(dict.fromkeys(s for s in sex if s is not None and s not in ("male", "female")))
+    if bad:
+        raise ValueError(f'Invalid sex values: {_fmt(bad)}. Sex can only be "male" or "female".')
+    if len(age) != len(sex):
+        raise ValueError("The length of age must be the same as the length of sex.")
