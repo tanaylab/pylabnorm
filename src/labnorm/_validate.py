@@ -52,6 +52,16 @@ def _validate_na(age: np.ndarray, sex: np.ndarray, values: np.ndarray) -> None:
             raise ValueError(f"Missing values in {name}.")
 
 
+def _validate_quantiles(quantiles) -> np.ndarray:
+    """The quantiles as float64; raise ValueError if any is missing or outside 0-1 (R stops on both)."""
+    quantiles = _as_float(quantiles)
+    if np.isnan(quantiles).any():
+        raise ValueError("Missing values in quantiles.")
+    if np.any(quantiles < 0) or np.any(quantiles > 1):
+        raise ValueError("All quantiles must be in the range 0-1.")
+    return quantiles
+
+
 def _validate_age_and_sex(age: np.ndarray, sex: np.ndarray, reference: str) -> None:
     lo, hi = AGE_LIMITS[reference]
     if np.any(age < lo):

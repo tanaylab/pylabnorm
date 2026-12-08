@@ -10,7 +10,7 @@ from ._labs import _lab
 from ._quantile_value import quantile_value
 from ._reference import AGE_LIMITS, _check_reference, _edge_quantiles, _validate_reference
 from ._units import convert_units
-from ._validate import _as_float, _as_sex, _validate_age_and_sex
+from ._validate import _as_float, _as_sex, _validate_age_and_sex, _validate_quantiles
 
 DEFAULT_QUANTILES = (0.03, 0.1, 0.15, 0.25, 0.35, 0.65, 0.75, 0.85, 0.9, 0.97)
 DEFAULT_PAL = ("#D7DCE7", "#B0B9D0", "#8997B9", "#6274A2", "#3B528B", "#6274A2", "#8997B9", "#B0B9D0", "#D7DCE7")
@@ -90,9 +90,7 @@ def plot_dist(
 
     info = _lab(lab)
     _validate_reference(reference)
-    quantiles = _as_float(quantiles)
-    if np.any(quantiles < 0) or np.any(quantiles > 1):
-        raise ValueError("All quantiles must be in the range 0-1.")
+    quantiles = _validate_quantiles(quantiles)
     if np.any((quantiles == 0) | (quantiles == 1)):
         warnings.warn(
             "The quantiles should not contain 0 or 1. (The 0 and 1 quantiles are always plotted.)",

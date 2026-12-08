@@ -7,7 +7,7 @@ import pandas as pd
 
 from ._labs import _lab
 from ._reference import _check_reference, _edge_quantiles, _group_points, _quantile_to_value, _validate_reference
-from ._validate import _as_float, _as_sex, _validate_age_and_sex
+from ._validate import _as_float, _as_sex, _validate_age_and_sex, _validate_quantiles
 
 
 def patients_quantile_value(
@@ -114,9 +114,7 @@ def quantile_value(
         ``unit`` and ``lab``, one row per combination: quantile varies fastest, then age, then sex.
     """
     info = _lab(lab)
-    quantiles = _as_float(quantiles)
-    if np.any(quantiles < 0) or np.any(quantiles > 1):
-        raise ValueError("All quantiles must be in the range 0-1.")
+    quantiles = _validate_quantiles(quantiles)
     if len(pd.unique(quantiles)) != len(quantiles):
         warnings.warn(
             "The quantiles vector contains duplicate values. Did you mean to use patients_quantile_value?",

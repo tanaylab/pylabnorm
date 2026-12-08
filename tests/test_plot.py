@@ -45,3 +45,5 @@ def test_validation():
         labnorm.plot_dist("Hemoglobin", pal=["red", "green"], reference="Clalit-demo")
     with pytest.raises(ValueError, match="Nothing to plot"):
         labnorm.plot_dist("MPXI", reference="Clalit-demo")
+    with pytest.raises(ValueError, match="Missing values in quantiles"):
+        labnorm.plot_dist("Hemoglobin", quantiles=[0.1, np.nan, 0.9], pal=["grey"] * 2, reference="Clalit-demo")

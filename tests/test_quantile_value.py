@@ -31,3 +31,10 @@ def test_quantile_value_table():
     assert set(df["unit"]) == {"g/dL"}
     with pytest.raises(ValueError):
         labnorm.quantile_value([1.5], 50, "male", "Hemoglobin", reference="Clalit-demo")
+
+
+def test_missing_quantile_raises():
+    # R stops too (validate_quantiles cannot compare NA)
+    for q in ([0.5, np.nan], [None], [0.5, float("nan")]):
+        with pytest.raises(ValueError, match="Missing values in quantiles"):
+            labnorm.quantile_value(q, 50, "male", "Hemoglobin", reference="Clalit-demo")
