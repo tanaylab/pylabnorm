@@ -38,7 +38,7 @@ def _edge_quantiles(reference: str) -> tuple[float, float]:
 
 def _default_dir() -> Path:
     env = os.environ.get("LABNORM_DATA_DIR")
-    return Path(env).expanduser() if env else Path(platformdirs.user_data_dir("labnorm"))
+    return (Path(env).expanduser() if env else Path(platformdirs.user_data_dir("labnorm"))).absolute()
 
 
 def _data_dir() -> Path:
@@ -62,7 +62,7 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
     Returns
     -------
     pathlib.Path
-        The directory the data was downloaded to.
+        The directory the data was downloaded to, as an absolute path.
 
     Raises
     ------
@@ -70,7 +70,7 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
         If the download fails.
     """
     global _session_dir
-    target = Path(dir).expanduser() if dir is not None else _default_dir()
+    target = Path(dir).expanduser().absolute() if dir is not None else _default_dir()
     for reference in _DOWNLOADED:
         url = _url(reference)
         logger.info("Downloading %s to %s", url, target)

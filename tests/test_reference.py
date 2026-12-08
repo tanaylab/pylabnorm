@@ -144,3 +144,12 @@ def test_download_while_another_process_reads(tmp_path, monkeypatch):
         (target / "Clalit" / "stop").touch()
     output = reader.communicate(timeout=60)[0]
     assert reader.returncode == 0, output
+
+
+def test_relative_dirs_are_made_absolute(fake_bucket, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert ref.download_data("dl") == tmp_path / "dl"
+    monkeypatch.chdir(tmp_path / "dl")
+    assert ref.data_downloaded() and ref._data_dir() == tmp_path / "dl"
+    monkeypatch.setenv("LABNORM_DATA_DIR", "env")
+    assert ref._default_dir() == tmp_path / "dl" / "env"
