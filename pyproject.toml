@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "labnorm"
 version = "0.1.0"
 description = "Normalize laboratory measurements by age and sex"
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
@@ -15,12 +16,20 @@ authors = [
 ]
 dependencies = ["numpy", "pandas", "platformdirs"]
 
+[project.urls]
+Source = "https://github.com/tanaylab/labnorm-python"
+"R package" = "https://github.com/tanaylab/labNorm"
+Paper = "https://doi.org/10.1038/s41591-021-01468-6"
+
 [project.optional-dependencies]
 plot = ["matplotlib"]
 dev = ["pytest", "ruff", "matplotlib"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/labnorm"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["docs"]
 
 [tool.ruff]
 line-length = 120

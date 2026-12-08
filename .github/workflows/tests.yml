@@ -1,0 +1,29 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check
+      - run: ruff format --check
+      # tests that need the full Clalit and UKBB data are skipped when the download fails
+      - name: Download the reference data
+        run: |
+          if python -c "import labnorm; labnorm.download_data('ln-data')"; then
+            echo "LABNORM_DATA_DIR=$PWD/ln-data" >> "$GITHUB_ENV"
+          fi
+      - run: pytest
