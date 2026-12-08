@@ -82,6 +82,8 @@ def plot_dist(
     -------
     matplotlib.figure.Figure
         One axes per sex (female, male), or one axes when ``sex`` is given.
+        pyplot does not keep the figure (``plt.show()`` does not show it): Jupyter shows it when a cell returns
+        it, and ``fig.savefig`` saves it.
     """
     try:
         import matplotlib.pyplot as plt
@@ -143,6 +145,9 @@ def plot_dist(
     fig, axes = plt.subplots(
         1, len(panels), sharey=True, squeeze=False, figsize=(1.5 + 3.5 * len(panels), 4), layout="constrained"
     )
+    # pyplot is used to create the figure so that Jupyter's display of Figures is set up, but keeps no reference to
+    # it: Jupyter shows the returned figure once, and figures made in a loop are freed
+    plt.close(fig)
     axes = axes[0]
     for ax, s in zip(axes, panels):
         # as in R, the top band gets the first color of pal
