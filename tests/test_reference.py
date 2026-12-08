@@ -81,6 +81,13 @@ def test_download_failure_names_url(fake_bucket, tmp_path, monkeypatch):
         ref.download_data(tmp_path / "dl")
 
 
+def test_truncated_download_names_url(fake_bucket, tmp_path):
+    archive = fake_bucket / "Clalit-python.tar.gz"
+    archive.write_bytes(archive.read_bytes()[: archive.stat().st_size // 2])
+    with pytest.raises(ValueError, match="Clalit-python.tar.gz"):
+        ref.download_data(tmp_path / "dl")
+
+
 def test_first_use_downloads(fake_bucket, tmp_path, monkeypatch, caplog):
     monkeypatch.setenv("LABNORM_DATA_DIR", str(tmp_path / "empty"))
     with caplog.at_level("WARNING", logger="labnorm"):

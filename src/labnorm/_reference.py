@@ -6,7 +6,6 @@ import os
 import shutil
 import tarfile
 import tempfile
-import urllib.error
 import urllib.request
 import warnings
 from pathlib import Path
@@ -81,7 +80,9 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
                 with urllib.request.urlopen(url, timeout=60) as response, open(archive, "wb") as out:
                     shutil.copyfileobj(response, out)
                 _extract(archive, target, reference)
-        except (urllib.error.URLError, OSError, tarfile.TarError) as e:
+        # any failure here (network, a truncated archive raising EOFError or http.client.IncompleteRead, disk) is a
+        # failed download; the original error is chained
+        except Exception as e:
             raise ValueError(
                 f"There was an error downloading the data from {url} ({e}). "
                 "Please check your internet connection and try again."
