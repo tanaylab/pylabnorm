@@ -1,14 +1,17 @@
 """Reference distributions: where they are, downloading them, loading them and interpolating."""
 
 import functools
+import gzip
 import logging
 import os
 import shutil
 import tarfile
 import tempfile
+import urllib.error
 import urllib.request
 import uuid
 import warnings
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -67,7 +70,7 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
     Raises
     ------
     ValueError
-        If the download fails.
+        If the download fails or the data cannot be written to the directory.
     """
     global _session_dir
     target = Path(dir).expanduser().absolute() if dir is not None else _default_dir()
@@ -76,18 +79,32 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
         logger.info("Downloading %s to %s", url, target)
         try:
             (target / reference).mkdir(parents=True, exist_ok=True)
-            with tempfile.TemporaryDirectory() as tmp:
-                archive = Path(tmp) / "data.tar.gz"
+        except OSError as e:
+            raise ValueError(f"Could not write the data to {target / reference} ({e}).") from e
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "data.tar.gz"
+            try:
                 with urllib.request.urlopen(url, timeout=60) as response, open(archive, "wb") as out:
                     shutil.copyfileobj(response, out)
+            except urllib.error.HTTPError as e:
+                raise ValueError(
+                    f"There was an error downloading the data from {url} (HTTP error {e.code}: {e.reason})."
+                ) from e
+            # no connection, a timeout, a dropped connection or an incomplete read (http.client.IncompleteRead)
+            except Exception as e:
+                raise ValueError(
+                    f"There was an error downloading the data from {url} ({e}). "
+                    "Please check your internet connection and try again."
+                ) from e
+            try:
                 _extract(archive, target, reference)
-        # any failure here (network, a truncated archive raising EOFError or http.client.IncompleteRead, disk) is a
-        # failed download; the original error is chained
-        except Exception as e:
-            raise ValueError(
-                f"There was an error downloading the data from {url} ({e}). "
-                "Please check your internet connection and try again."
-            ) from e
+            # gzip.BadGzipFile is an OSError, so the archive errors come first
+            except (EOFError, zlib.error, tarfile.TarError, gzip.BadGzipFile) as e:
+                raise ValueError(
+                    f"The data downloaded from {url} is incomplete or damaged ({e}). Please try again."
+                ) from e
+            except OSError as e:
+                raise ValueError(f"Could not write the data to {target / reference} ({e}).") from e
         if not (target / reference / "WBC.npz").exists():
             raise ValueError(f"The data downloaded from {url} does not contain {reference}/WBC.npz.")
     _session_dir = target

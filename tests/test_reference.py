@@ -1,6 +1,8 @@
 import subprocess
 import sys
 import tarfile
+import urllib.error
+import urllib.request
 
 import numpy as np
 import pytest
@@ -92,10 +94,28 @@ def test_download_failure_names_url(fake_bucket, tmp_path, monkeypatch):
         ref.download_data(tmp_path / "dl")
 
 
+def test_download_http_error_gives_status(fake_bucket, tmp_path, monkeypatch):
+    def forbidden(url, timeout):
+        raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+
+    monkeypatch.setattr(urllib.request, "urlopen", forbidden)
+    with pytest.raises(ValueError, match="HTTP error 403") as e:
+        ref.download_data(tmp_path / "dl")
+    assert "internet" not in str(e.value)
+
+
+def test_unwritable_dir_is_not_a_network_error(fake_bucket, tmp_path):
+    not_a_dir = tmp_path / "file"
+    not_a_dir.write_text("")
+    with pytest.raises(ValueError, match="Could not write") as e:
+        ref.download_data(not_a_dir)
+    assert "internet" not in str(e.value)
+
+
 def test_truncated_download_names_url(fake_bucket, tmp_path):
     archive = fake_bucket / "Clalit-python.tar.gz"
     archive.write_bytes(archive.read_bytes()[: archive.stat().st_size // 2])
-    with pytest.raises(ValueError, match="Clalit-python.tar.gz"):
+    with pytest.raises(ValueError, match="Clalit-python.tar.gz is incomplete or damaged"):
         ref.download_data(tmp_path / "dl")
 
 
