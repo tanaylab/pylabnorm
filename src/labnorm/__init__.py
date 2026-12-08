@@ -14,6 +14,7 @@ from ._labs import (
 )
 from ._multi import normalize_clalit, normalize_multi, normalize_multi_clalit, normalize_multi_ukbb, normalize_ukbb
 from ._normalize import normalize
+from ._quantile_value import patients_quantile_value, quantile_value
 from ._reference import data_downloaded, download_data
 from ._units import convert_units
 
@@ -34,5 +35,7 @@ __all__ = [
     "normalize_multi_clalit",
     "normalize_multi_ukbb",
     "normalize_ukbb",
+    "patients_quantile_value",
+    "quantile_value",
     "ukbb_labs",
 ]
