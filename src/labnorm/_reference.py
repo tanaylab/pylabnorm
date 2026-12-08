@@ -7,6 +7,7 @@ import shutil
 import tarfile
 import tempfile
 import urllib.request
+import uuid
 import warnings
 from pathlib import Path
 
@@ -95,13 +96,24 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
 
 
 def _extract(archive: Path, target: Path, reference: str) -> None:
-    # only <reference>/<name>.npz regular files are written, by name, so nothing lands outside target
+    # only <reference>/<name>.npz regular files are written, by name, so nothing lands outside target. Each file is
+    # written under a temporary name and renamed into place, so another process using the data never reads a partly
+    # written file, and WBC.npz, which _has_reference takes to mean the reference is there, is written last.
     with tarfile.open(archive) as tar:
+        members = []
         for member in tar.getmembers():
             parts = Path(member.name).parts
             if member.isfile() and len(parts) == 2 and parts[0] == reference and parts[1].endswith(".npz"):
-                with tar.extractfile(member) as src, open(target / reference / parts[1], "wb") as dst:
+                members.append((parts[1], member))
+        for name, member in sorted(members, key=lambda m: m[0] == "WBC.npz"):
+            dest = target / reference / name
+            tmp = dest.with_name(f"{name}.{uuid.uuid4().hex}.tmp")
+            try:
+                with tar.extractfile(member) as src, open(tmp, "wb") as dst:
                     shutil.copyfileobj(src, dst)
+                os.replace(tmp, dest)
+            finally:
+                tmp.unlink(missing_ok=True)
 
 
 def _has_reference(reference: str) -> bool:

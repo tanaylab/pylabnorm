@@ -1,7 +1,12 @@
+import subprocess
+import sys
+import tarfile
+
 import numpy as np
 import pytest
 
 from labnorm import _reference as ref
+from labnorm._labs import DATA_DIR
 
 
 def test_data_dir_resolution(tmp_path, monkeypatch):
@@ -99,3 +104,43 @@ def test_first_use_downloads(fake_bucket, tmp_path, monkeypatch, caplog):
     with caplog.at_level("WARNING", logger="labnorm"):
         assert ref._check_reference("WBC", "Clalit")
     assert "Clalit-python.tar.gz" in caplog.text
+
+
+READER = """
+import pathlib, sys
+import numpy as np
+
+reference_dir = pathlib.Path(sys.argv[1])
+print("ready", flush=True)
+while not (reference_dir / "stop").exists():
+    for npz in reference_dir.glob("*.npz"):
+        with np.load(npz) as z:
+            z["groups"]
+"""
+
+
+def test_download_while_another_process_reads(tmp_path, monkeypatch):
+    # a process using the data must never see a partly written file while another process downloads it
+    bucket = tmp_path / "bucket"
+    bucket.mkdir()
+    for reference in ("Clalit", "UKBB"):
+        with tarfile.open(bucket / f"{reference}-python.tar.gz", "w:gz") as tar:
+            for npz in sorted((DATA_DIR / "Clalit-demo").glob("*.npz")):
+                tar.add(npz, arcname=f"{reference}/{npz.name}")
+    monkeypatch.setattr(ref, "_BASE_URL", bucket.as_uri() + "/")
+    target = tmp_path / "shared"
+    ref.download_data(target)
+    reader = subprocess.Popen(
+        [sys.executable, "-c", READER, str(target / "Clalit")],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+    try:
+        assert reader.stdout.readline() == "ready\n"
+        for _ in range(3):
+            ref.download_data(target)
+    finally:
+        (target / "Clalit" / "stop").touch()
+    output = reader.communicate(timeout=60)[0]
+    assert reader.returncode == 0, output
