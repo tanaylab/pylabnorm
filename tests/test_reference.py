@@ -32,6 +32,16 @@ def test_demo_interpolation_clamps():
     assert out.tolist() == [quantile.min(), quantile.max()]
 
 
+def test_interpolation_is_rs():
+    # R: approxfun(c(0.38367755426188344, 0.997209935789211), c(11132.519068841684, 28850.120326573808),
+    #              rule = 2)(0.7827553831170186) is 22657.09716014787; numpy.interp gives 22657.097160147874
+    points = (np.array([0.38367755426188344, 0.997209935789211]), np.array([11132.519068841684, 28850.120326573808]))
+    assert ref._value_to_quantile(points, [0.7827553831170186]).tolist() == [22657.09716014787]
+    # knots give their own value, NaN stays NaN
+    out = ref._value_to_quantile(points, [0.997209935789211, np.nan])
+    assert out[0] == 28850.120326573808 and np.isnan(out[1])
+
+
 def test_inverse_collapses_ties():
     points = (np.array([1.0, 2.0, 3.0, 4.0]), np.array([0.1, 0.5, 0.5, 0.9]))
     assert ref._quantile_to_value(points, [0.5]) == pytest.approx([2.5])

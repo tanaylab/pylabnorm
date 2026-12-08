@@ -171,9 +171,24 @@ def _group_points(lab: str, age: float, sex: str, reference: str) -> tuple[np.nd
     return _load(str(_lab_path(lab, reference).resolve())).get(key)
 
 
+def _approx(x: np.ndarray, y: np.ndarray, v) -> np.ndarray:
+    """Linear interpolation of (x, y) at v, constant beyond the ends: R's approxfun(rule = 2).
+
+    The same result as numpy.interp up to rounding; this uses R's formula, so results are identical to R's.
+    """
+    v = np.asarray(v, dtype=np.float64)
+    if len(x) == 1:
+        return np.where(np.isnan(v), np.nan, y[0])
+    i = np.clip(np.searchsorted(x, v, side="right") - 1, 0, len(x) - 2)
+    j = i + 1
+    out = y[i] + (y[j] - y[i]) * ((v - x[i]) / (x[j] - x[i]))
+    out = np.where(v == x[j], y[j], out)
+    return np.where(v < x[0], y[0], np.where(v > x[-1], y[-1], out))
+
+
 def _value_to_quantile(points: tuple[np.ndarray, np.ndarray], values) -> np.ndarray:
     value, quantile = points
-    return np.interp(values, value, quantile)
+    return _approx(value, quantile, values)
 
 
 def _quantile_to_value(points: tuple[np.ndarray, np.ndarray], quantiles) -> np.ndarray:
@@ -181,4 +196,4 @@ def _quantile_to_value(points: tuple[np.ndarray, np.ndarray], quantiles) -> np.n
     # tied quantiles are collapsed to the mean of their values, as R's approxfun(ties = mean)
     q, idx = np.unique(quantile, return_inverse=True)
     v = np.bincount(idx, weights=value) / np.bincount(idx)
-    return np.interp(quantiles, q, v)
+    return _approx(q, v, quantiles)
