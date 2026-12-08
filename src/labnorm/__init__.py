@@ -12,11 +12,13 @@ from ._labs import (
     load_hemoglobin_data,
     ukbb_labs,
 )
+from ._units import convert_units
 
 __version__ = "0.1.0"
 
 __all__ = [
     "LAB_DETAILS",
+    "convert_units",
     "lab_default_units",
     "lab_units",
     "load_creatinine_data",
