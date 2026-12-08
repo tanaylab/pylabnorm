@@ -1,0 +1,181 @@
+"""Reference distributions: where they are, downloading them, loading them and interpolating."""
+
+import functools
+import logging
+import os
+import shutil
+import tarfile
+import tempfile
+import urllib.error
+import urllib.request
+import warnings
+from pathlib import Path
+
+import numpy as np
+import platformdirs
+
+from ._labs import DATA_DIR, _lab_file
+
+logger = logging.getLogger("labnorm")
+
+_BASE_URL = "https://labnorm.s3.eu-west-1.amazonaws.com/"
+_DOWNLOADED = ("Clalit", "UKBB")
+REFERENCES = ("Clalit", "UKBB", "Clalit-demo")
+AGE_LIMITS = {"Clalit": (20, 89), "UKBB": (35, 80), "Clalit-demo": (20, 89)}
+
+# the directory last given to download_data (as R sets options(labNorm.dir))
+_session_dir: Path | None = None
+
+
+def _validate_reference(reference: str) -> None:
+    if reference not in REFERENCES:
+        raise ValueError(f"Invalid reference: {reference}. The reference can be one of: {', '.join(REFERENCES)}.")
+
+
+def _edge_quantiles(reference: str) -> tuple[float, float]:
+    return (0.05, 0.95) if reference == "Clalit-demo" else (0.01, 0.99)
+
+
+def _default_dir() -> Path:
+    env = os.environ.get("LABNORM_DATA_DIR")
+    return Path(env) if env else Path(platformdirs.user_data_dir("labnorm"))
+
+
+def _data_dir() -> Path:
+    return _session_dir if _session_dir is not None else _default_dir()
+
+
+def _url(reference: str) -> str:
+    return f"{_BASE_URL}{reference}-python.tar.gz"
+
+
+def download_data(dir: str | os.PathLike | None = None) -> Path:
+    """Download the Clalit and UKBB reference distributions.
+
+    Parameters
+    ----------
+    dir : str or path-like, optional
+        The directory to download to. Defaults to the ``LABNORM_DATA_DIR`` environment variable if it is set,
+        else the user data directory (``platformdirs.user_data_dir("labnorm")``). The data in this directory
+        is used for the rest of the session; to use it in future sessions, set ``LABNORM_DATA_DIR``.
+
+    Returns
+    -------
+    pathlib.Path
+        The directory the data was downloaded to.
+
+    Raises
+    ------
+    ValueError
+        If the download fails.
+    """
+    global _session_dir
+    target = Path(dir) if dir is not None else _default_dir()
+    for reference in _DOWNLOADED:
+        url = _url(reference)
+        logger.info("Downloading %s to %s", url, target)
+        try:
+            (target / reference).mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory() as tmp:
+                archive = Path(tmp) / "data.tar.gz"
+                with urllib.request.urlopen(url, timeout=60) as response, open(archive, "wb") as out:
+                    shutil.copyfileobj(response, out)
+                _extract(archive, target, reference)
+        except (urllib.error.URLError, OSError, tarfile.TarError) as e:
+            raise ValueError(
+                f"There was an error downloading the data from {url} ({e}). "
+                "Please check your internet connection and try again."
+            ) from e
+        if not (target / reference / "WBC.npz").exists():
+            raise ValueError(f"The data downloaded from {url} does not contain {reference}/WBC.npz.")
+    _session_dir = target
+    logger.info("Data downloaded to %s", target)
+    return target
+
+
+def _extract(archive: Path, target: Path, reference: str) -> None:
+    # only <reference>/<name>.npz regular files are written, by name, so nothing lands outside target
+    with tarfile.open(archive) as tar:
+        for member in tar.getmembers():
+            parts = Path(member.name).parts
+            if member.isfile() and len(parts) == 2 and parts[0] == reference and parts[1].endswith(".npz"):
+                with tar.extractfile(member) as src, open(target / reference / parts[1], "wb") as dst:
+                    shutil.copyfileobj(src, dst)
+
+
+def _has_reference(reference: str) -> bool:
+    if reference == "Clalit-demo":
+        return True
+    return (_data_dir() / reference / "WBC.npz").exists()
+
+
+def data_downloaded() -> bool:
+    """Check whether the Clalit and UKBB reference distributions were downloaded.
+
+    Returns
+    -------
+    bool
+        True if both are in the data directory.
+    """
+    return all(_has_reference(reference) for reference in _DOWNLOADED)
+
+
+def _lab_path(lab: str, reference: str) -> Path:
+    base = DATA_DIR if reference == "Clalit-demo" else _data_dir()
+    return base / reference / f"{_lab_file(lab)}.npz"
+
+
+def _lab_in_reference(lab: str, reference: str) -> bool:
+    return _lab_path(lab, reference).exists()
+
+
+def _check_reference(lab: str, reference: str) -> bool:
+    """Download the reference if needed; warn and return False if it has no data for the lab."""
+    if reference in _DOWNLOADED and not _has_reference(reference):
+        logger.warning(
+            "The reference data is not in %s. Downloading %s and %s there.",
+            _default_dir(),
+            _url("Clalit"),
+            _url("UKBB"),
+        )
+        download_data()
+    if not _lab_in_reference(lab, reference):
+        warnings.warn(f"The {reference} reference has no data for lab {lab}. Returning NA.", UserWarning, stacklevel=3)
+        return False
+    return True
+
+
+@functools.cache
+def _load(path: str) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    with np.load(path) as z:
+        groups, offsets, value, quantile = z["groups"].tolist(), z["offsets"], z["value"], z["quantile"]
+    return {g: (value[a:b], quantile[a:b]) for g, a, b in zip(groups, offsets[:-1], offsets[1:])}
+
+
+def _ukbb_group(age: float, sex: str) -> str:
+    # 5-year bins from 35 to 80; age 80 belongs to the last bin
+    lo = int(35 + 5 * ((min(age, 79) - 35) // 5))
+    return f"[{lo},{lo + 5}).{sex}"
+
+
+def _group_points(lab: str, age: float, sex: str, reference: str) -> tuple[np.ndarray, np.ndarray] | None:
+    """The (value, quantile) points of a lab for an (already floored) age and a sex, or None if there are none."""
+    lo, hi = AGE_LIMITS[reference]
+    if not lo <= age <= hi:
+        return None
+    key = _ukbb_group(age, sex) if reference == "UKBB" else f"{int(age)}.{sex}"
+    # the cache is keyed by the file's path, so a new data directory is never served old data
+    return _load(str(_lab_path(lab, reference).resolve())).get(key)
+
+
+def _value_to_quantile(points: tuple[np.ndarray, np.ndarray], values) -> np.ndarray:
+    value, quantile = points
+    return np.interp(values, value, quantile)
+
+
+def _quantile_to_value(points: tuple[np.ndarray, np.ndarray], quantiles) -> np.ndarray:
+    value, quantile = points
+    # tied quantiles are collapsed to the mean of their values, as R's approxfun(ties = mean)
+    q, idx = np.unique(quantile, return_inverse=True)
+    v = np.bincount(idx, weights=value) / np.bincount(idx)
+    return np.interp(quantiles, q, v)

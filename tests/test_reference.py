@@ -1,0 +1,78 @@
+import numpy as np
+import pytest
+
+from labnorm import _reference as ref
+
+
+def test_data_dir_resolution(tmp_path, monkeypatch):
+    monkeypatch.setenv("LABNORM_DATA_DIR", str(tmp_path))
+    assert ref._data_dir() == tmp_path
+    assert not ref._has_reference("Clalit")
+    (tmp_path / "Clalit").mkdir()
+    np.savez(
+        tmp_path / "Clalit" / "WBC.npz",
+        groups=np.array([], dtype=str),
+        offsets=np.array([0]),
+        value=np.array([]),
+        quantile=np.array([]),
+    )
+    assert ref._has_reference("Clalit")
+    assert not ref._has_reference("UKBB")
+
+
+def test_ukbb_bins():
+    assert ref._ukbb_group(35, "male") == "[35,40).male"
+    assert ref._ukbb_group(79, "female") == "[75,80).female"
+    assert ref._ukbb_group(80, "male") == "[75,80).male"
+
+
+def test_demo_interpolation_clamps():
+    value, quantile = ref._group_points("Hemoglobin", 50, "male", "Clalit-demo")
+    out = ref._value_to_quantile((value, quantile), [value.min() - 1, value.max() + 1])
+    assert out.tolist() == [quantile.min(), quantile.max()]
+
+
+def test_inverse_collapses_ties():
+    points = (np.array([1.0, 2.0, 3.0, 4.0]), np.array([0.1, 0.5, 0.5, 0.9]))
+    assert ref._quantile_to_value(points, [0.5]) == pytest.approx([2.5])
+
+
+def test_missing_lab_warns(fake_data_dir):
+    with pytest.warns(UserWarning, match="no data for lab"):
+        assert ref._check_reference("Ferritin", "UKBB") is False
+
+
+def test_cache_follows_data_dir(fake_data_dir, tmp_path, monkeypatch):
+    assert len(ref._group_points("WBC", 50, "male", "Clalit")[0]) == 21
+    other = tmp_path / "other"
+    (other / "Clalit").mkdir(parents=True)
+    np.savez(
+        other / "Clalit" / "WBC.npz",
+        groups=np.array(["50.male"]),
+        offsets=np.array([0, 2]),
+        value=np.array([0.0, 1.0]),
+        quantile=np.array([0.0, 1.0]),
+    )
+    monkeypatch.setenv("LABNORM_DATA_DIR", str(other))
+    assert ref._group_points("WBC", 50, "male", "Clalit")[0].tolist() == [0.0, 1.0]
+
+
+def test_download(fake_bucket, tmp_path, caplog):
+    caplog.set_level("INFO", logger="labnorm")
+    target = tmp_path / "dl"
+    assert ref.download_data(target) == target
+    assert ref.data_downloaded() and ref._data_dir() == target
+    assert str(target) in caplog.text
+
+
+def test_download_failure_names_url(fake_bucket, tmp_path, monkeypatch):
+    monkeypatch.setattr(ref, "_BASE_URL", (tmp_path / "nowhere").as_uri() + "/")
+    with pytest.raises(ValueError, match="nowhere"):
+        ref.download_data(tmp_path / "dl")
+
+
+def test_first_use_downloads(fake_bucket, tmp_path, monkeypatch, caplog):
+    monkeypatch.setenv("LABNORM_DATA_DIR", str(tmp_path / "empty"))
+    with caplog.at_level("WARNING", logger="labnorm"):
+        assert ref._check_reference("WBC", "Clalit")
+    assert "Clalit-python.tar.gz" in caplog.text
