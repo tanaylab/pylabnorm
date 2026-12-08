@@ -75,6 +75,12 @@ def test_download(fake_bucket, tmp_path, caplog):
     assert str(target) in caplog.text
 
 
+def test_download_expands_home(fake_bucket, tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    assert ref.download_data("~/dl") == tmp_path / "dl"
+    assert (tmp_path / "dl" / "Clalit" / "WBC.npz").exists()
+
+
 def test_download_failure_names_url(fake_bucket, tmp_path, monkeypatch):
     monkeypatch.setattr(ref, "_BASE_URL", (tmp_path / "nowhere").as_uri() + "/")
     with pytest.raises(ValueError, match="nowhere"):
