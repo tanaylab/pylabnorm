@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 
 import labnorm
@@ -32,5 +33,6 @@ def test_code_lookup_handles_int_and_missing():
     from labnorm._labs import _clalit_lab_code_exists, _ukbb_lab_code_exists
 
     assert _ukbb_lab_code_exists(30020) and _ukbb_lab_code_exists("30020")
+    assert all(_ukbb_lab_code_exists(code) for code in (30020.0, np.float32(30020), np.float64(30020), np.int32(30020)))
     assert not _ukbb_lab_code_exists(None)
     assert not _clalit_lab_code_exists(float("nan"))

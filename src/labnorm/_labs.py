@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -98,7 +99,7 @@ def _code_key(code) -> str | None:
     # codes are compared as strings, as R does with "30020" %in% 30020
     if _is_na(code):
         return None
-    if isinstance(code, float) and code.is_integer():
+    if isinstance(code, (float, np.floating)) and float(code).is_integer():
         code = int(code)
     return str(code)
 
