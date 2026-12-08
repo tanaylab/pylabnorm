@@ -4,6 +4,8 @@ A Python port of the R package labNorm (Mendelson Cohen et al. 2021,
 https://doi.org/10.1038/s41591-021-01468-6).
 """
 
+import importlib.metadata
+
 from ._labs import (
     LAB_DETAILS,
     lab_default_units,
@@ -19,7 +21,7 @@ from ._quantile_value import patients_quantile_value, quantile_value
 from ._reference import data_downloaded, download_data
 from ._units import convert_units
 
-__version__ = "0.1.0"
+__version__ = importlib.metadata.version("labnorm")
 
 __all__ = [
     "LAB_DETAILS",
