@@ -1,6 +1,6 @@
-"""Compare labnorm with R labNorm on the fixtures written by fixtures/make_fixtures.R.
+"""Compare pylabnorm with R labNorm on the fixtures written by fixtures/make_fixtures.R.
 
-Rows of the Clalit and UKBB references need the full reference data (LABNORM_DATA_DIR); Clalit-demo rows always run.
+Rows of the Clalit and UKBB references need the full reference data (PYLABNORM_DATA_DIR); Clalit-demo rows always run.
 """
 
 import warnings
@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import labnorm
+import pylabnorm
 
 FIXTURES = Path(__file__).parent / "fixtures"
 REFERENCES = ["Clalit-demo", "Clalit", "UKBB"]
@@ -49,7 +49,7 @@ def test_normalize(reference, request):
     for (lab, unit), rows in df.groupby(["lab", "units"], sort=False):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", UserWarning)
-            got = labnorm.normalize(
+            got = pylabnorm.normalize(
                 num(rows["value"]), num(rows["age"]), rows["sex"], lab, units=units(unit), reference=reference
             )
         check(got, rows["expected"], f"{reference} {lab} {unit}")
@@ -63,7 +63,7 @@ def test_patients_quantile_value(reference, request):
     for (lab, allow_edge), rows in df.groupby(["lab", "allow_edge"], sort=False):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", UserWarning)
-            got = labnorm.patients_quantile_value(
+            got = pylabnorm.patients_quantile_value(
                 num(rows["quantile"]),
                 num(rows["age"]),
                 rows["sex"],
@@ -77,4 +77,4 @@ def test_patients_quantile_value(reference, request):
 def test_convert_units():
     df = read("parity_convert.csv.gz")
     for (lab, unit), rows in df.groupby(["lab", "units"], sort=False):
-        check(labnorm.convert_units(num(rows["value"]), units(unit), lab), rows["expected"], f"{lab} {unit}")
+        check(pylabnorm.convert_units(num(rows["value"]), units(unit), lab), rows["expected"], f"{lab} {unit}")

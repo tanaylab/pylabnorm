@@ -7,17 +7,17 @@ import urllib.request
 import numpy as np
 import pytest
 
-from labnorm import _reference as ref
-from labnorm._labs import DATA_DIR
+from pylabnorm import _reference as ref
+from pylabnorm._labs import DATA_DIR
 
 
 def test_data_dir_resolution(tmp_path, monkeypatch):
-    monkeypatch.setenv("LABNORM_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("PYLABNORM_DATA_DIR", str(tmp_path))
     assert ref._data_dir() == tmp_path
     assert not ref._has_reference("Clalit")
-    (tmp_path / "Clalit").mkdir()
+    (tmp_path / ref._DATA_VERSION / "Clalit").mkdir(parents=True)
     np.savez(
-        tmp_path / "Clalit" / "WBC.npz",
+        tmp_path / ref._DATA_VERSION / "Clalit" / "WBC.npz",
         groups=np.array([], dtype=str),
         offsets=np.array([0]),
         value=np.array([]),
@@ -62,20 +62,20 @@ def test_missing_lab_warns(fake_data_dir):
 def test_cache_follows_data_dir(fake_data_dir, tmp_path, monkeypatch):
     assert len(ref._group_points("WBC", 50, "male", "Clalit")[0]) == 21
     other = tmp_path / "other"
-    (other / "Clalit").mkdir(parents=True)
+    (other / ref._DATA_VERSION / "Clalit").mkdir(parents=True)
     np.savez(
-        other / "Clalit" / "WBC.npz",
+        other / ref._DATA_VERSION / "Clalit" / "WBC.npz",
         groups=np.array(["50.male"]),
         offsets=np.array([0, 2]),
         value=np.array([0.0, 1.0]),
         quantile=np.array([0.0, 1.0]),
     )
-    monkeypatch.setenv("LABNORM_DATA_DIR", str(other))
+    monkeypatch.setenv("PYLABNORM_DATA_DIR", str(other))
     assert ref._group_points("WBC", 50, "male", "Clalit")[0].tolist() == [0.0, 1.0]
 
 
 def test_download(fake_bucket, tmp_path, caplog):
-    caplog.set_level("INFO", logger="labnorm")
+    caplog.set_level("INFO", logger="pylabnorm")
     target = tmp_path / "dl"
     assert ref.download_data(target) == target
     assert ref.data_downloaded() and ref._data_dir() == target
@@ -89,16 +89,24 @@ def test_download_replaces_loaded_data(fake_bucket, tmp_path):
     points = np.array([0.0, 1.0])
     np.savez(new, groups=np.array(["50.male"]), offsets=np.array([0, 2]), value=points, quantile=points)
     for reference in ("Clalit", "UKBB"):
-        with tarfile.open(fake_bucket / f"{reference}-python.tar.gz", "w:gz") as tar:
+        with tarfile.open(fake_bucket / f"{reference}-python-{ref._DATA_VERSION}.tar.gz", "w:gz") as tar:
             tar.add(new, arcname=f"{reference}/WBC.npz")
     ref.download_data(target)
     assert ref._group_points("WBC", 50, "male", "Clalit")[0].tolist() == [0.0, 1.0]
 
 
+def test_other_data_versions_are_not_used(fake_bucket, tmp_path, monkeypatch):
+    ref.download_data(tmp_path / "dl")
+    assert ref.data_downloaded()
+    monkeypatch.setattr(ref, "_DATA_VERSION", "v2")
+    assert not ref.data_downloaded()
+    assert ref._url("UKBB").endswith("/UKBB-python-v2.tar.gz")
+
+
 def test_download_expands_home(fake_bucket, tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
     assert ref.download_data("~/dl") == tmp_path / "dl"
-    assert (tmp_path / "dl" / "Clalit" / "WBC.npz").exists()
+    assert (tmp_path / "dl" / ref._DATA_VERSION / "Clalit" / "WBC.npz").exists()
 
 
 def test_download_failure_names_url(fake_bucket, tmp_path, monkeypatch):
@@ -126,17 +134,17 @@ def test_unwritable_dir_is_not_a_network_error(fake_bucket, tmp_path):
 
 
 def test_truncated_download_names_url(fake_bucket, tmp_path):
-    archive = fake_bucket / "Clalit-python.tar.gz"
+    archive = fake_bucket / f"Clalit-python-{ref._DATA_VERSION}.tar.gz"
     archive.write_bytes(archive.read_bytes()[: archive.stat().st_size // 2])
-    with pytest.raises(ValueError, match="Clalit-python.tar.gz is incomplete or damaged"):
+    with pytest.raises(ValueError, match="Clalit-python-.*.tar.gz is incomplete or damaged"):
         ref.download_data(tmp_path / "dl")
 
 
 def test_first_use_downloads(fake_bucket, tmp_path, monkeypatch, caplog):
-    monkeypatch.setenv("LABNORM_DATA_DIR", str(tmp_path / "empty"))
-    with caplog.at_level("WARNING", logger="labnorm"):
+    monkeypatch.setenv("PYLABNORM_DATA_DIR", str(tmp_path / "empty"))
+    with caplog.at_level("WARNING", logger="pylabnorm"):
         assert ref._check_reference("WBC", "Clalit")
-    assert "Clalit-python.tar.gz" in caplog.text
+    assert f"Clalit-python-{ref._DATA_VERSION}.tar.gz" in caplog.text
 
 
 READER = """
@@ -157,14 +165,14 @@ def test_download_while_another_process_reads(tmp_path, monkeypatch):
     bucket = tmp_path / "bucket"
     bucket.mkdir()
     for reference in ("Clalit", "UKBB"):
-        with tarfile.open(bucket / f"{reference}-python.tar.gz", "w:gz") as tar:
+        with tarfile.open(bucket / f"{reference}-python-{ref._DATA_VERSION}.tar.gz", "w:gz") as tar:
             for npz in sorted((DATA_DIR / "Clalit-demo").glob("*.npz")):
                 tar.add(npz, arcname=f"{reference}/{npz.name}")
     monkeypatch.setattr(ref, "_BASE_URL", bucket.as_uri() + "/")
     target = tmp_path / "shared"
     ref.download_data(target)
     reader = subprocess.Popen(
-        [sys.executable, "-c", READER, str(target / "Clalit")],
+        [sys.executable, "-c", READER, str(target / ref._DATA_VERSION / "Clalit")],
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
@@ -174,7 +182,7 @@ def test_download_while_another_process_reads(tmp_path, monkeypatch):
         for _ in range(3):
             ref.download_data(target)
     finally:
-        (target / "Clalit" / "stop").touch()
+        (target / ref._DATA_VERSION / "Clalit" / "stop").touch()
     output = reader.communicate(timeout=60)[0]
     assert reader.returncode == 0, output
 
@@ -184,5 +192,5 @@ def test_relative_dirs_are_made_absolute(fake_bucket, tmp_path, monkeypatch):
     assert ref.download_data("dl") == tmp_path / "dl"
     monkeypatch.chdir(tmp_path / "dl")
     assert ref.data_downloaded() and ref._data_dir() == tmp_path / "dl"
-    monkeypatch.setenv("LABNORM_DATA_DIR", "env")
+    monkeypatch.setenv("PYLABNORM_DATA_DIR", "env")
     assert ref._default_dir() == tmp_path / "dl" / "env"

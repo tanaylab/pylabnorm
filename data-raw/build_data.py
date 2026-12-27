@@ -1,10 +1,10 @@
-"""Build labnorm's data files from the output of export_from_r.R.
+"""Build pylabnorm's data files from the output of export_from_r.R.
 
 Usage: python build_data.py <out_dir> <repo>
 
 Reads <out_dir>/labs.json, <out_dir>/examples/*.csv and <out_dir>/csv/<Reference>/<file>.csv.gz.
-Writes into <repo>/src/labnorm/data/: labs.json, the example CSVs and Clalit-demo/<file>.npz.
-Writes <out_dir>/<Reference>/<file>.npz and <out_dir>/<Reference>-python.tar.gz for Clalit and UKBB.
+Writes into <repo>/src/pylabnorm/data/: labs.json, the example CSVs and Clalit-demo/<file>.npz.
+Writes <out_dir>/<version>/<Reference>/<file>.npz and <out_dir>/<Reference>-python-<version>.tar.gz for Clalit and UKBB.
 
 Each <file>.npz holds the arrays groups (R group names such as "50.male" or "[50,55).male"),
 offsets (int64, len(groups) + 1), value and quantile (float64, concatenated in group order:
@@ -18,6 +18,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+DATA_VERSION = "v1"  # as _DATA_VERSION in src/pylabnorm/_reference.py
 
 
 def read_csv(path, numeric):
@@ -54,7 +56,7 @@ def anonymous(info: tarfile.TarInfo) -> tarfile.TarInfo:
 
 
 def main(out_dir: Path, repo: Path) -> None:
-    data = repo / "src" / "labnorm" / "data"
+    data = repo / "src" / "pylabnorm" / "data"
     data.mkdir(parents=True, exist_ok=True)
 
     labs = json.loads((out_dir / "labs.json").read_text())
@@ -68,9 +70,10 @@ def main(out_dir: Path, repo: Path) -> None:
 
     print("Clalit-demo:", build_reference(out_dir / "csv" / "Clalit-demo", data / "Clalit-demo"))
     for reference in ("Clalit", "UKBB"):
-        n = build_reference(out_dir / "csv" / reference, out_dir / reference)
-        with tarfile.open(out_dir / f"{reference}-python.tar.gz", "w:gz") as tar:
-            for npz in sorted((out_dir / reference).glob("*.npz")):
+        npz_dir = out_dir / DATA_VERSION / reference
+        n = build_reference(out_dir / "csv" / reference, npz_dir)
+        with tarfile.open(out_dir / f"{reference}-python-{DATA_VERSION}.tar.gz", "w:gz") as tar:
+            for npz in sorted(npz_dir.glob("*.npz")):
                 tar.add(npz, arcname=f"{reference}/{npz.name}", filter=anonymous)
         print(f"{reference}: {n}")
 

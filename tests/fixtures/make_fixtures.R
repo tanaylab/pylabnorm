@@ -1,4 +1,4 @@
-# Write the parity fixtures: outputs of R labNorm that tests/test_parity.py compares labnorm to.
+# Write the parity fixtures: outputs of R labNorm that tests/test_parity.py compares pylabnorm to.
 #
 # Usage: Rscript make_fixtures.R <labnorm_src> <r_data_dir>
 #

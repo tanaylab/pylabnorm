@@ -7,10 +7,12 @@ The data comes from the R package [labNorm](https://github.com/tanaylab/labNorm)
    - `examples/hemoglobin_data.csv`, `examples/creatinine_data.csv`.
    - `csv/<Reference>/<file>.csv.gz` with the columns `group,value,quantile` for `Clalit`, `UKBB` and `Clalit-demo`: the interpolation points (`x` and `y`) of each `approxfun` in R's reference data, as labNorm's `load_quantiles()` returns them (it drops the negative values of every lab except MPXI).
 2. `build_data.py` turns these into:
-   - `src/labnorm/data/labs.json`, `src/labnorm/data/hemoglobin_data.csv`, `src/labnorm/data/creatinine_data.csv` and `src/labnorm/data/Clalit-demo/<file>.npz` (shipped in the wheel);
-   - `<out_dir>/Clalit/<file>.npz`, `<out_dir>/UKBB/<file>.npz` and the tarballs `<out_dir>/Clalit-python.tar.gz` and `<out_dir>/UKBB-python.tar.gz`, which are uploaded next to `Clalit.tar.gz` and `UKBB.tar.gz` at `https://labnorm.s3.eu-west-1.amazonaws.com/`.
+   - `src/pylabnorm/data/labs.json`, `src/pylabnorm/data/hemoglobin_data.csv`, `src/pylabnorm/data/creatinine_data.csv` and `src/pylabnorm/data/Clalit-demo/<file>.npz` (shipped in the wheel);
+   - `<out_dir>/v1/Clalit/<file>.npz`, `<out_dir>/v1/UKBB/<file>.npz` and the tarballs `<out_dir>/Clalit-python-v1.tar.gz` and `<out_dir>/UKBB-python-v1.tar.gz`, which are uploaded next to `Clalit.tar.gz` and `UKBB.tar.gz` at `https://labnorm.s3.eu-west-1.amazonaws.com/`.
 
 Each `.npz` file holds the arrays `groups` (R's group names, such as `50.male` for Clalit or `[50,55).male` for UKBB; groups without data are left out), `offsets` (int64, one more than the number of groups), `value` and `quantile` (float64, all groups concatenated: group `i` is `[offsets[i]:offsets[i + 1]]`).
+
+The version (`v1`) is part of the file names and of the local path. When the Clalit or UKBB data changes, give it a new version in `build_data.py` and in `src/pylabnorm/_reference.py` and keep the old files on S3: older versions of the package still download them.
 
 ## Commands
 
@@ -18,8 +20,8 @@ Requires R with labNorm's dependencies and `pkgload`, `jsonlite` and `data.table
 
 ```bash
 LABNORM_SRC=/path/to/labNorm            # an R labNorm source tree
-OUT=/path/to/labnorm-python-data        # large files go here, not into the repository
-REPO=/path/to/labnorm-python
+OUT=/path/to/pylabnorm-data        # large files go here, not into the repository
+REPO=/path/to/pylabnorm
 
 Rscript $REPO/data-raw/export_from_r.R $LABNORM_SRC $OUT [$R_DATA_DIR]
 python -I $REPO/data-raw/build_data.py $OUT $REPO

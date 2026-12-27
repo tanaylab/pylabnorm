@@ -21,7 +21,7 @@ from ._quantile_value import patients_quantile_value, quantile_value
 from ._reference import data_downloaded, download_data
 from ._units import convert_units
 
-__version__ = importlib.metadata.version("labnorm")
+__version__ = importlib.metadata.version("pylabnorm")
 
 __all__ = [
     "LAB_DETAILS",

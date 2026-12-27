@@ -2,12 +2,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import labnorm
-from labnorm import _reference as ref
+import pylabnorm
+from pylabnorm import _reference as ref
 
 
 def demo(values, age, sex, lab="Hemoglobin", **kw):
-    return labnorm.normalize(values, age, sex, lab, reference="Clalit-demo", **kw)
+    return pylabnorm.normalize(values, age, sex, lab, reference="Clalit-demo", **kw)
 
 
 def test_matches_group_interpolation():
@@ -57,7 +57,7 @@ def test_errors():
 
 def test_lab_missing_from_reference():
     with pytest.warns(UserWarning, match="no data for lab"):
-        out = labnorm.normalize([1.0, 2.0], 50, "male", "MPXI", reference="Clalit-demo")
+        out = pylabnorm.normalize([1.0, 2.0], 50, "male", "MPXI", reference="Clalit-demo")
     assert np.isnan(out).all()
 
 

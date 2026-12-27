@@ -1,6 +1,6 @@
 import pytest
 
-from labnorm import convert_units
+from pylabnorm import convert_units
 
 
 def test_issue_15_factors():

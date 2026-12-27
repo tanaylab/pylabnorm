@@ -49,7 +49,7 @@ def plot_dist(
 ):
     """Plot the age-sex distribution of a lab.
 
-    Requires matplotlib (``pip install labnorm[plot]``).
+    Requires matplotlib (``pip install pylabnorm[plot]``).
 
     Parameters
     ----------
@@ -88,7 +88,7 @@ def plot_dist(
     try:
         import matplotlib.pyplot as plt
     except ImportError as e:
-        raise ImportError("plot_dist requires matplotlib: pip install labnorm[plot]") from e
+        raise ImportError("plot_dist requires matplotlib: pip install pylabnorm[plot]") from e
 
     info = _lab(lab)
     _validate_reference(reference)

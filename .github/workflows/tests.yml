@@ -23,8 +23,8 @@ jobs:
       # tests that need the full Clalit and UKBB data are skipped when the download fails
       - name: Download the reference data
         run: |
-          if python -c "import labnorm; labnorm.download_data('ln-data')"; then
-            echo "LABNORM_DATA_DIR=$PWD/ln-data" >> "$GITHUB_ENV"
+          if python -c "import pylabnorm; pylabnorm.download_data('ln-data')"; then
+            echo "PYLABNORM_DATA_DIR=$PWD/ln-data" >> "$GITHUB_ENV"
           fi
       - run: pytest
 

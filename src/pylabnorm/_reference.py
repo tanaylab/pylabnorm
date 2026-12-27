@@ -19,9 +19,12 @@ import platformdirs
 
 from ._labs import DATA_DIR, _lab_file
 
-logger = logging.getLogger("labnorm")
+logger = logging.getLogger("pylabnorm")
 
 _BASE_URL = "https://labnorm.s3.eu-west-1.amazonaws.com/"
+# in the file names and in the local path, so that a version of the package with new data downloads it;
+# change it here and in data-raw/build_data.py whenever the data changes
+_DATA_VERSION = "v1"
 _DOWNLOADED = ("Clalit", "UKBB")
 REFERENCES = ("Clalit", "UKBB", "Clalit-demo")
 AGE_LIMITS = {"Clalit": (20, 89), "UKBB": (35, 80), "Clalit-demo": (20, 89)}
@@ -40,16 +43,20 @@ def _edge_quantiles(reference: str) -> tuple[float, float]:
 
 
 def _default_dir() -> Path:
-    env = os.environ.get("LABNORM_DATA_DIR")
-    return (Path(env).expanduser() if env else Path(platformdirs.user_data_dir("labnorm"))).absolute()
+    env = os.environ.get("PYLABNORM_DATA_DIR")
+    return (Path(env).expanduser() if env else Path(platformdirs.user_data_dir("pylabnorm"))).absolute()
 
 
 def _data_dir() -> Path:
     return _session_dir if _session_dir is not None else _default_dir()
 
 
+def _reference_dir(reference: str, data_dir: Path | None = None) -> Path:
+    return (data_dir if data_dir is not None else _data_dir()) / _DATA_VERSION / reference
+
+
 def _url(reference: str) -> str:
-    return f"{_BASE_URL}{reference}-python.tar.gz"
+    return f"{_BASE_URL}{reference}-python-{_DATA_VERSION}.tar.gz"
 
 
 def download_data(dir: str | os.PathLike | None = None) -> Path:
@@ -58,9 +65,9 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
     Parameters
     ----------
     dir : str or path-like, optional
-        The directory to download to. Defaults to the ``LABNORM_DATA_DIR`` environment variable if it is set,
-        else the user data directory (``platformdirs.user_data_dir("labnorm")``). The data in this directory
-        is used for the rest of the session; to use it in future sessions, set ``LABNORM_DATA_DIR``.
+        The directory to download to. Defaults to the ``PYLABNORM_DATA_DIR`` environment variable if it is set,
+        else the user data directory (``platformdirs.user_data_dir("pylabnorm")``). The data in this directory
+        is used for the rest of the session; to use it in future sessions, set ``PYLABNORM_DATA_DIR``.
 
     Returns
     -------
@@ -76,11 +83,12 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
     target = Path(dir).expanduser().absolute() if dir is not None else _default_dir()
     for reference in _DOWNLOADED:
         url = _url(reference)
+        dest = _reference_dir(reference, target)
         logger.info("Downloading %s to %s", url, target)
         try:
-            (target / reference).mkdir(parents=True, exist_ok=True)
+            dest.mkdir(parents=True, exist_ok=True)
         except OSError as e:
-            raise ValueError(f"Could not write the data to {target / reference} ({e}).") from e
+            raise ValueError(f"Could not write the data to {dest} ({e}).") from e
         with tempfile.TemporaryDirectory() as tmp:
             archive = Path(tmp) / "data.tar.gz"
             try:
@@ -97,15 +105,15 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
                     "Please check your internet connection and try again."
                 ) from e
             try:
-                _extract(archive, target, reference)
+                _extract(archive, dest, reference)
             # gzip.BadGzipFile is an OSError, so the archive errors come first
             except (EOFError, zlib.error, tarfile.TarError, gzip.BadGzipFile) as e:
                 raise ValueError(
                     f"The data downloaded from {url} is incomplete or damaged ({e}). Please try again."
                 ) from e
             except OSError as e:
-                raise ValueError(f"Could not write the data to {target / reference} ({e}).") from e
-        if not (target / reference / "WBC.npz").exists():
+                raise ValueError(f"Could not write the data to {dest} ({e}).") from e
+        if not (dest / "WBC.npz").exists():
             raise ValueError(f"The data downloaded from {url} does not contain {reference}/WBC.npz.")
     _session_dir = target
     # the new files may replace ones already loaded from the same directory
@@ -114,8 +122,8 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
     return target
 
 
-def _extract(archive: Path, target: Path, reference: str) -> None:
-    # only <reference>/<name>.npz regular files are written, by name, so nothing lands outside target. Each file is
+def _extract(archive: Path, dest: Path, reference: str) -> None:
+    # only <reference>/<name>.npz regular files are written, by name, so nothing lands outside dest. Each file is
     # written under a temporary name and renamed into place, so another process using the data never reads a partly
     # written file, and WBC.npz, which _has_reference takes to mean the reference is there, is written last.
     with tarfile.open(archive) as tar:
@@ -125,12 +133,11 @@ def _extract(archive: Path, target: Path, reference: str) -> None:
             if member.isfile() and len(parts) == 2 and parts[0] == reference and parts[1].endswith(".npz"):
                 members.append((parts[1], member))
         for name, member in sorted(members, key=lambda m: m[0] == "WBC.npz"):
-            dest = target / reference / name
-            tmp = dest.with_name(f"{name}.{uuid.uuid4().hex}.tmp")
+            tmp = dest / f"{name}.{uuid.uuid4().hex}.tmp"
             try:
                 with tar.extractfile(member) as src, open(tmp, "wb") as dst:
                     shutil.copyfileobj(src, dst)
-                os.replace(tmp, dest)
+                os.replace(tmp, dest / name)
             finally:
                 tmp.unlink(missing_ok=True)
 
@@ -138,7 +145,7 @@ def _extract(archive: Path, target: Path, reference: str) -> None:
 def _has_reference(reference: str) -> bool:
     if reference == "Clalit-demo":
         return True
-    return (_data_dir() / reference / "WBC.npz").exists()
+    return (_reference_dir(reference) / "WBC.npz").exists()
 
 
 def data_downloaded() -> bool:
@@ -153,8 +160,8 @@ def data_downloaded() -> bool:
 
 
 def _lab_path(lab: str, reference: str) -> Path:
-    base = DATA_DIR if reference == "Clalit-demo" else _data_dir()
-    return base / reference / f"{_lab_file(lab)}.npz"
+    base = DATA_DIR / reference if reference == "Clalit-demo" else _reference_dir(reference)
+    return base / f"{_lab_file(lab)}.npz"
 
 
 def _lab_in_reference(lab: str, reference: str) -> bool:

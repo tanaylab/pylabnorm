@@ -7,7 +7,7 @@ import numpy as np
 from ._labs import _conversions, _lab
 from ._validate import _as_array, _as_float, _fmt, _na_to_none
 
-logger = logging.getLogger("labnorm")
+logger = logging.getLogger("pylabnorm")
 
 
 def _validate_units(units, lab: str) -> np.ndarray:

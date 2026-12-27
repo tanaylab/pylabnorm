@@ -3,7 +3,7 @@ from importlib.resources import files
 
 import numpy as np
 
-DATA = files("labnorm") / "data"
+DATA = files("pylabnorm") / "data"
 
 
 def test_labs_json():
