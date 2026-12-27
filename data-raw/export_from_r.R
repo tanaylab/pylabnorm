@@ -27,7 +27,8 @@ r_data <- if (length(args) == 3) args[3] else file.path(out_dir, "r-data")
 
 pkgload::load_all(labnorm_src, quiet = TRUE)
 
-if (!file.exists(file.path(r_data, "Clalit", "WBC.rds"))) {
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+if (!all(file.exists(file.path(r_data, c("Clalit", "UKBB"), "WBC.rds")))) {
     dir.create(r_data, recursive = TRUE, showWarnings = FALSE)
     ln_download_data(dir = r_data)
 }
@@ -116,7 +117,7 @@ options(labNorm.dir = normalizePath(r_data))
 for (reference in c("Clalit", "UKBB")) {
     files <- sub("\\.rds$", "", list.files(file.path(r_data, reference), pattern = "\\.rds$"))
     labs <- LAB_DETAILS$short_name[LAB_TO_FILENAME[LAB_DETAILS$short_name] %in% files]
-    stopifnot(setequal(LAB_TO_FILENAME[labs], files))
+    stopifnot(length(files) > 0, setequal(LAB_TO_FILENAME[labs], files))
     funcs_by_file <- setNames(lapply(labs, function(lab) load_quantiles(reference, lab)), LAB_TO_FILENAME[labs])
     write_reference(funcs_by_file, reference)
 }
