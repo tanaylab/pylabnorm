@@ -82,6 +82,19 @@ def test_download(fake_bucket, tmp_path, caplog):
     assert str(target) in caplog.text
 
 
+def test_download_replaces_loaded_data(fake_bucket, tmp_path):
+    target = ref.download_data(tmp_path / "dl")
+    assert len(ref._group_points("WBC", 50, "male", "Clalit")[0]) == 21
+    new = tmp_path / "WBC.npz"
+    points = np.array([0.0, 1.0])
+    np.savez(new, groups=np.array(["50.male"]), offsets=np.array([0, 2]), value=points, quantile=points)
+    for reference in ("Clalit", "UKBB"):
+        with tarfile.open(fake_bucket / f"{reference}-python.tar.gz", "w:gz") as tar:
+            tar.add(new, arcname=f"{reference}/WBC.npz")
+    ref.download_data(target)
+    assert ref._group_points("WBC", 50, "male", "Clalit")[0].tolist() == [0.0, 1.0]
+
+
 def test_download_expands_home(fake_bucket, tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
     assert ref.download_data("~/dl") == tmp_path / "dl"

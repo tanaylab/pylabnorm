@@ -108,6 +108,8 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
         if not (target / reference / "WBC.npz").exists():
             raise ValueError(f"The data downloaded from {url} does not contain {reference}/WBC.npz.")
     _session_dir = target
+    # the new files may replace ones already loaded from the same directory
+    _load.cache_clear()
     logger.info("Data downloaded to %s", target)
     return target
 
