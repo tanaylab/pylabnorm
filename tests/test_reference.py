@@ -95,6 +95,20 @@ def test_download_replaces_loaded_data(fake_bucket, tmp_path):
     assert ref._group_points("WBC", 50, "male", "Clalit")[0].tolist() == [0.0, 1.0]
 
 
+def test_archive_without_the_data_replaces_nothing(fake_bucket, tmp_path):
+    target = ref.download_data(tmp_path / "dl")
+    wbc = target / ref._DATA_VERSION / "Clalit" / "WBC.npz"
+    before = wbc.read_bytes()
+    other = tmp_path / "other.npz"
+    other.write_bytes(b"")
+    with tarfile.open(fake_bucket / f"Clalit-python-{ref._DATA_VERSION}.tar.gz", "w:gz") as tar:
+        tar.add(other, arcname="Clalit/HGB.npz")
+    with pytest.raises(ValueError, match="does not contain Clalit/WBC.npz"):
+        ref.download_data(target)
+    assert wbc.read_bytes() == before
+    assert [f.name for f in wbc.parent.iterdir()] == ["WBC.npz"]
+
+
 def test_other_data_versions_are_not_used(fake_bucket, tmp_path, monkeypatch):
     ref.download_data(tmp_path / "dl")
     assert ref.data_downloaded()

@@ -113,8 +113,6 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
                 ) from e
             except OSError as e:
                 raise ValueError(f"Could not write the data to {dest} ({e}).") from e
-        if not (dest / "WBC.npz").exists():
-            raise ValueError(f"The data downloaded from {url} does not contain {reference}/WBC.npz.")
     _session_dir = target
     # the new files may replace ones already loaded from the same directory
     _load.cache_clear()
@@ -132,6 +130,8 @@ def _extract(archive: Path, dest: Path, reference: str) -> None:
             parts = Path(member.name).parts
             if member.isfile() and len(parts) == 2 and parts[0] == reference and parts[1].endswith(".npz"):
                 members.append((parts[1], member))
+        if "WBC.npz" not in [name for name, _ in members]:
+            raise ValueError(f"The data downloaded from {_url(reference)} does not contain {reference}/WBC.npz.")
         for name, member in sorted(members, key=lambda m: m[0] == "WBC.npz"):
             tmp = dest / f"{name}.{uuid.uuid4().hex}.tmp"
             try:
