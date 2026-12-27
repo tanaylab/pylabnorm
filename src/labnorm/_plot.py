@@ -10,7 +10,7 @@ from ._labs import _lab
 from ._quantile_value import quantile_value
 from ._reference import AGE_LIMITS, _check_reference, _edge_quantiles, _validate_reference
 from ._units import convert_units
-from ._validate import _as_float, _as_sex, _validate_age_and_sex, _validate_quantiles
+from ._validate import _as_array, _as_float, _as_sex, _na_to_none, _validate_age_and_sex, _validate_quantiles
 
 DEFAULT_QUANTILES = (0.03, 0.1, 0.15, 0.25, 0.35, 0.65, 0.75, 0.85, 0.9, 0.97)
 DEFAULT_PAL = ("#D7DCE7", "#B0B9D0", "#8997B9", "#6274A2", "#3B528B", "#6274A2", "#8997B9", "#B0B9D0", "#D7DCE7")
@@ -20,7 +20,7 @@ def _patients(df, lab: str, reference: str) -> pd.DataFrame:
     """The patients of ``lab`` with values in its default units and NaN ages outside the reference's range."""
     df = pd.DataFrame(df)
     if "lab" in df.columns:
-        df = df[df["lab"].to_numpy() == lab]
+        df = df[_na_to_none(_as_array(df["lab"])) == lab]
     age = np.floor(_as_float(df["age"]))
     sex = _as_sex(df["sex"])
     _validate_age_and_sex(age, sex, reference)
@@ -82,8 +82,8 @@ def plot_dist(
     -------
     matplotlib.figure.Figure
         One axes per sex (female, male), or one axes when ``sex`` is given.
-        pyplot does not keep the figure (``plt.show()`` does not show it): Jupyter shows it when a cell returns
-        it, and ``fig.savefig`` saves it.
+        Outside Jupyter, ``plt.show()`` shows it. In Jupyter it is shown when it is the result of a cell; use
+        ``display(fig)`` elsewhere in a cell.
     """
     try:
         import matplotlib.pyplot as plt
@@ -145,9 +145,9 @@ def plot_dist(
     fig, axes = plt.subplots(
         1, len(panels), sharey=True, squeeze=False, figsize=(1.5 + 3.5 * len(panels), 4), layout="constrained"
     )
-    # pyplot is used to create the figure so that Jupyter's display of Figures is set up, but keeps no reference to
-    # it: Jupyter shows the returned figure once, and figures made in a loop are freed
-    plt.close(fig)
+    # Jupyter's inline backend shows every open figure at the end of the cell, which would show this one twice
+    if "inline" in plt.get_backend():
+        plt.close(fig)
     axes = axes[0]
     for ax, s in zip(axes, panels):
         # as in R, the top band gets the first color of pal
@@ -189,5 +189,6 @@ def plot_dist(
     axes[0].set_ylabel(f"{lab} ({units})" if units is not None else lab)
     handles, labels = axes[-1].get_legend_handles_labels()
     bands = [(h, lab_) for h, lab_ in zip(handles, labels) if lab_ != "patients"][::-1]
-    axes[-1].legend(*zip(*bands), title="Percentile", loc="upper left", bbox_to_anchor=(1.02, 1), frameon=False)
+    if bands:
+        axes[-1].legend(*zip(*bands), title="Percentile", loc="upper left", bbox_to_anchor=(1.02, 1), frameon=False)
     return fig

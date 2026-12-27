@@ -3,6 +3,9 @@ import shutil
 import tarfile
 from pathlib import Path
 
+# the plot tests open no windows; set before matplotlib is imported
+os.environ["MPLBACKEND"] = "Agg"
+
 import numpy as np
 import pytest
 

@@ -6,7 +6,13 @@ import pytest
 
 import labnorm
 
-pytest.importorskip("matplotlib")
+plt = pytest.importorskip("matplotlib.pyplot")
+
+
+@pytest.fixture(autouse=True)
+def _close_figures():
+    yield
+    plt.close("all")
 
 
 def test_layout():
@@ -51,13 +57,27 @@ def test_validation():
         labnorm.plot_dist("Hemoglobin", quantiles=[0.1, np.nan, 0.9], pal=["grey"] * 2, reference="Clalit-demo")
 
 
-def test_figure_is_not_kept_by_pyplot():
-    # a figure registered with pyplot is shown twice in a notebook and stays open in a loop
-    import matplotlib.pyplot as plt
-
-    before = plt.get_fignums()
+def test_figure_is_open_in_pyplot_except_in_jupyter(monkeypatch):
     fig = labnorm.plot_dist("Hemoglobin", reference="Clalit-demo")
-    assert plt.get_fignums() == before
+    assert plt.get_fignums() == [fig.number]  # plt.show() shows it
+    plt.close(fig)
+    # the inline backend shows open figures at the end of the cell, in addition to the cell's result
+    monkeypatch.setattr(plt, "get_backend", lambda: "module://matplotlib_inline.backend_inline")
+    fig = labnorm.plot_dist("Hemoglobin", reference="Clalit-demo")
+    assert plt.get_fignums() == []
     out = io.BytesIO()
     fig.savefig(out, format="png")
     assert out.getvalue().startswith(b"\x89PNG")
+
+
+def test_patients_with_missing_lab():
+    pts = pd.DataFrame({"value": [14.0, 12.0], "age": [50, 50], "sex": ["male", "male"]})
+    pts["lab"] = pd.array(["Hemoglobin", pd.NA], dtype="string")
+    ax = labnorm.plot_dist("Hemoglobin", sex="male", patients=pts, reference="Clalit-demo").axes[0]
+    assert [len(c.get_offsets()) for c in ax.collections if c.get_label() == "patients"] == [1]
+
+
+def test_single_quantile_has_no_legend(recwarn):
+    fig = labnorm.plot_dist("Hemoglobin", quantiles=[0.5], pal=[], reference="Clalit-demo")
+    assert all(ax.get_legend() is None for ax in fig.axes)
+    assert not recwarn.list
