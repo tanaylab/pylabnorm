@@ -139,4 +139,4 @@ The available labs are in `labnorm.LAB_DETAILS`. Every function also accepts `re
 | `LAB_DETAILS` | `labnorm.LAB_DETAILS` (a pandas DataFrame) |
 | `hemoglobin_data`, `creatinine_data` | `labnorm.load_hemoglobin_data()`, `labnorm.load_creatinine_data()` |
 
-Vector functions return numpy arrays, with NaN where R returns `NA`. Errors raise `ValueError`; problems that R reports with a warning (e.g. ages outside the reference's range) are `UserWarning`s, except an invalid `reference`, which raises `ValueError` where R warns and returns `NA`.
+Vector functions return numpy arrays, with NaN where R returns `NA`. Errors raise `ValueError`; problems that R reports with a warning (e.g. ages outside the reference's range) are `UserWarning`s.
