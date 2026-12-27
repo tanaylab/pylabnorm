@@ -23,7 +23,7 @@ def patients_quantile_value(
     Parameters
     ----------
     quantiles : array-like
-        A quantile (0-1) per patient.
+        A quantile per patient, in the range 0-1.
     age : float or array-like
         An age per patient, or one age for all. Ages are floored.
     sex : str or array-like
@@ -45,6 +45,7 @@ def patients_quantile_value(
     _validate_reference(reference)
     _lab(lab)
     quantiles = _as_float(quantiles)
+    _validate_quantiles(quantiles[~np.isnan(quantiles)])
     age = _as_float(age)
     sex = _as_sex(sex)
     n = len(quantiles)

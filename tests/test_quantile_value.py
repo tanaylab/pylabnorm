@@ -42,3 +42,12 @@ def test_missing_quantile_raises():
     for q in ([0.5, np.nan], [None], [0.5, float("nan")]):
         with pytest.raises(ValueError, match="Missing values in quantiles"):
             pylabnorm.quantile_value(q, 50, "male", "Hemoglobin", reference="Clalit-demo")
+
+
+@pytest.mark.parametrize("allow_edge", [False, True])
+def test_patients_quantiles_outside_0_1(allow_edge):
+    for bad in (50, -1):  # e.g. percentages
+        with pytest.raises(ValueError, match="in the range 0-1"):
+            pylabnorm.patients_quantile_value(
+                [bad, np.nan], 50, "male", "Hemoglobin", reference="Clalit-demo", allow_edge_quantiles=allow_edge
+            )
