@@ -20,12 +20,11 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check
       - run: ruff format --check
-      # tests that need the full Clalit and UKBB data are skipped when the download fails
+      # without the full Clalit and UKBB data, pytest skips the tests that need it
       - name: Download the reference data
         run: |
-          if python -c "import pylabnorm; pylabnorm.download_data('ln-data')"; then
-            echo "PYLABNORM_DATA_DIR=$PWD/ln-data" >> "$GITHUB_ENV"
-          fi
+          python -c "import pylabnorm; pylabnorm.download_data('ln-data')"
+          echo "PYLABNORM_DATA_DIR=$PWD/ln-data" >> "$GITHUB_ENV"
       - run: pytest
 
   # the lowest versions in pyproject.toml
