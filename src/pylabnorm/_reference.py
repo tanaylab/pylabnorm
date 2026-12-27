@@ -5,6 +5,7 @@ import gzip
 import logging
 import os
 import shutil
+import ssl
 import tarfile
 import tempfile
 import urllib.error
@@ -14,6 +15,7 @@ import warnings
 import zlib
 from pathlib import Path
 
+import certifi
 import numpy as np
 import platformdirs
 
@@ -81,6 +83,9 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
     """
     global _session_dir
     target = Path(dir).expanduser().absolute() if dir is not None else _default_dir()
+    # certifi's certificates in addition to the system's, which some Python installations do not find
+    context = ssl.create_default_context()
+    context.load_verify_locations(certifi.where())
     for reference in _DOWNLOADED:
         url = _url(reference)
         dest = _reference_dir(reference, target)
@@ -92,7 +97,7 @@ def download_data(dir: str | os.PathLike | None = None) -> Path:
         with tempfile.TemporaryDirectory() as tmp:
             archive = Path(tmp) / "data.tar.gz"
             try:
-                with urllib.request.urlopen(url, timeout=60) as response, open(archive, "wb") as out:
+                with urllib.request.urlopen(url, timeout=60, context=context) as response, open(archive, "wb") as out:
                     shutil.copyfileobj(response, out)
             except urllib.error.HTTPError as e:
                 raise ValueError(

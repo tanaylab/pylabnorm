@@ -1,3 +1,4 @@
+import ssl
 import subprocess
 import sys
 import tarfile
@@ -130,13 +131,31 @@ def test_download_failure_names_url(fake_bucket, tmp_path, monkeypatch):
 
 
 def test_download_http_error_gives_status(fake_bucket, tmp_path, monkeypatch):
-    def forbidden(url, timeout):
+    def forbidden(url, **kwargs):
         raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
 
     monkeypatch.setattr(urllib.request, "urlopen", forbidden)
     with pytest.raises(ValueError, match="HTTP error 403") as e:
         ref.download_data(tmp_path / "dl")
     assert "internet" not in str(e.value)
+
+
+def test_download_without_system_certificates(fake_bucket, tmp_path, monkeypatch):
+    # some Python installations find no certificate authorities, and every HTTPS download fails
+    monkeypatch.setenv("SSL_CERT_FILE", str(tmp_path / "missing.pem"))
+    monkeypatch.setenv("SSL_CERT_DIR", str(tmp_path / "missing"))
+    contexts = []
+    urlopen = urllib.request.urlopen
+
+    def spy(url, **kwargs):
+        contexts.append(kwargs.get("context"))
+        return urlopen(url, **kwargs)
+
+    monkeypatch.setattr(urllib.request, "urlopen", spy)
+    ref.download_data(tmp_path / "dl")
+    assert len(contexts) == 2
+    assert all(c is not None and c.cert_store_stats()["x509_ca"] > 0 for c in contexts)
+    assert all(c.verify_mode == ssl.CERT_REQUIRED and c.check_hostname for c in contexts)
 
 
 def test_unwritable_dir_is_not_a_network_error(fake_bucket, tmp_path):

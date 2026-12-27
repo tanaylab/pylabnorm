@@ -14,7 +14,7 @@ authors = [
     { name = "Aviezer Lifshitz", email = "aviezer.lifshitz@weizmann.ac.il" },
     { name = "Netta Mendelson-Cohen", email = "netta.mendelsoncohen@weizmann.ac.il" },
 ]
-dependencies = ["numpy>=1.23.5", "pandas>=1.5.3", "platformdirs"]
+dependencies = ["certifi", "numpy>=1.23.5", "pandas>=1.5.3", "platformdirs"]
 
 [project.urls]
 Source = "https://github.com/tanaylab/pylabnorm"
