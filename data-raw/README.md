@@ -27,4 +27,4 @@ Rscript $REPO/data-raw/export_from_r.R $LABNORM_SRC $OUT [$R_DATA_DIR]
 python -I $REPO/data-raw/build_data.py $OUT $REPO
 ```
 
-The data in this repository was built from labNorm's `fix/review-2026-12` branch at commit 20cda3d (`git -C <labNorm> archive 20cda3d | tar -x -C $LABNORM_SRC`), with `$R_DATA_DIR` holding the Clalit data with its negative values already removed (the same values `load_quantiles()` gives) and the downloaded UKBB data.
+The data in this repository was built from labNorm at commit 20cda3d (`git -C <labNorm> archive 20cda3d | tar -x -C $LABNORM_SRC`), with `$R_DATA_DIR` holding the Clalit data with its negative values already removed (the same values `load_quantiles()` gives) and the downloaded UKBB data.
