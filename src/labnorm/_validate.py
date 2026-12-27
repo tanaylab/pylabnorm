@@ -9,12 +9,17 @@ from ._labs import _is_na
 from ._reference import AGE_LIMITS
 
 
-def _as_array(x, n: int | None = None) -> np.ndarray:
-    """A 1-D array of ``x`` by position (a pandas index is ignored); a scalar is repeated ``n`` times (default 1)."""
-    if pd.api.types.is_scalar(x) or x is None:
-        return np.array([x] * (1 if n is None else n), dtype=object)
+def _as_array(x) -> np.ndarray:
+    """A 1-D array of ``x`` by position (a pandas index is ignored); a scalar gives one element."""
+    if pd.api.types.is_scalar(x):
+        return np.array([x], dtype=object)
     if isinstance(x, (pd.Series, pd.Index)):
         x = x.to_numpy()
+    elif isinstance(x, np.ma.MaskedArray):
+        # np.asarray would drop the mask and use the values under it
+        mask = np.ma.getmaskarray(x)
+        x = x.data.astype(object)
+        x[mask] = None
     arr = np.asarray(x)
     if arr.dtype.kind not in "biuf":
         # convert again from the input: a string array would turn NaN in ["male", np.nan] into "nan"
@@ -22,9 +27,9 @@ def _as_array(x, n: int | None = None) -> np.ndarray:
     return arr.reshape(-1)
 
 
-def _as_float(x, n: int | None = None) -> np.ndarray:
+def _as_float(x) -> np.ndarray:
     """Like ``_as_array``, as float64 with missing values (None, NaN, pd.NA) as NaN."""
-    arr = _as_array(x, n)
+    arr = _as_array(x)
     if arr.dtype == object:
         arr = np.array([np.nan if _is_na(v) else v for v in arr], dtype=np.float64)
     return arr.astype(np.float64)
@@ -39,8 +44,8 @@ def _fmt(values) -> str:
     return ", ".join("NA" if v is None else f'"{v}"' for v in values)
 
 
-def _as_sex(sex, n: int | None = None) -> np.ndarray:
-    return _na_to_none(_as_array(sex, n))
+def _as_sex(sex) -> np.ndarray:
+    return _na_to_none(_as_array(sex))
 
 
 def _validate_na(age: np.ndarray, sex: np.ndarray, values: np.ndarray) -> None:

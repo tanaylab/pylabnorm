@@ -59,3 +59,11 @@ def test_lab_missing_from_reference():
     with pytest.warns(UserWarning, match="no data for lab"):
         out = labnorm.normalize([1.0, 2.0], 50, "male", "MPXI", reference="Clalit-demo")
     assert np.isnan(out).all()
+
+
+def test_masked_values_are_missing():
+    values = np.ma.array([14.0, 99.0], mask=[False, True])
+    with pytest.raises(ValueError, match="Missing values in values"):
+        demo(values, 50, "male")
+    out = demo(values, 50, "male", na_rm=True)
+    assert out[0] == demo([14.0], 50, "male")[0] and np.isnan(out[1])
